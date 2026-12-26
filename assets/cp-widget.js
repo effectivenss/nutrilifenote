@@ -14,8 +14,14 @@
  *   HTML의 .cp-pick-grid 안에 정적 카드(.cp-pick-card)를 미리 써 두면,
  *   설정 누락·스크립트 캐시 불일치·JS 차단 시에도 그 카드를 지우지 않고 그대로 노출합니다.
  *
+ * v1.6.0: 추천 카드(.cp-pick-card) 아웃바운드 클릭을 document 클릭 위임 리스너 1개로 받아
+ *   GA4 brand_pick_click 이벤트를 보냅니다. window.gtag 가 함수일 때만 호출하고(차단·미로드
+ *   환경에서는 조용히 건너뜀), 카드의 새 탭 이동(target="_blank")은 건드리지 않습니다.
+ *   파라미터: post_slug, channel, product_name, brand_store, link_url
+ *
  * 검수·디버그용 API: window.NutriCpWidget
  *   - resolve(options?)   현재 페이지(또는 넘긴 element/pathname/search)의 채널 해석 결과
+ *   - getChannel(element?) 현재 페이지(또는 넘긴 요소)에 적용된 채널 값(예: nutripreg01)
  *   - getConfig(channel)  채널 키·별칭 → { channel, subId, tsource }
  *   - getParams(options?) PartnersCoupang.G 에 넘기는 최종 파라미터
  *   - mounts              실제로 배너를 붙인 기록 [{ channel, subId, tsource, source, params, ... }]
@@ -456,8 +462,69 @@
     return renderedPicks;
   }
 
+  /* ---------- 추천 카드 아웃바운드 클릭 GA4 이벤트 (v1.6.0) ---------- */
+
+  var PICK_CLICK_EVENT = "brand_pick_click";
+
+  function postSlugFrom(card) {
+    var section = card && card.closest ? card.closest(".cp-pick-cards") : null;
+    var slug = cleanText(section && section.getAttribute("data-cp-picks"));
+    if (slug) return slug;
+    var last = String(window.location.pathname || "").split("/").pop() || "";
+    return last.replace(/\.(?:html?|php|aspx?)$/i, "");
+  }
+
+  // 현재 페이지(배너 컨테이너 기준, 없으면 카드 기준)에 적용된 채널 값
+  function currentChannel(element) {
+    var wrap = document.querySelector(containerSelector);
+    var info = resolve({ element: wrap || element });
+    if (!info.channel) info = resolve({ element: element });
+    return cleanText(info.subId || info.channel || "");
+  }
+
+  function hostOf(url) {
+    try {
+      return String(new URL(url).hostname || "").toLowerCase();
+    } catch (err) {
+      return "";
+    }
+  }
+
+  // .cp-pick-card 자체가 <a> 이거나 .cp-pick-card 안의 <a href> 를 클릭한 경우 모두 처리
+  function trackPickClick(event) {
+    var target = event && event.target;
+    var anchor = target && target.closest ? target.closest("a[href]") : null;
+    if (!anchor) return;
+    var card = anchor.closest(".cp-pick-card");
+    if (!card) return;
+    var href = anchor.getAttribute("href") || "";
+    if (!href) return;
+    var url = anchor.href || href;
+    var nameEl = card.querySelector(".cp-pick-name");
+    var params = {
+      post_slug: postSlugFrom(card),
+      channel: currentChannel(card),
+      product_name: cleanText(nameEl ? nameEl.textContent : ""),
+      brand_store: hostOf(url),
+      link_url: url
+    };
+    /* GA4(gtag.js)가 없거나 차단된 환경에서는 아무것도 보내지 않고 링크 이동만 그대로 진행합니다. */
+    if (typeof window.gtag !== "function") return;
+    try {
+      window.gtag("event", PICK_CLICK_EVENT, params);
+    } catch (err) {
+      /* 이벤트 전송 실패가 카드 클릭을 막지 않도록 흡수합니다. */
+    }
+  }
+
+  function bindPickClickTracking() {
+    if (document.__nutriCpPickClickBound) return;
+    document.__nutriCpPickClickBound = true;
+    document.addEventListener("click", trackPickClick, true);
+  }
+
   window.NutriCpWidget = {
-    version: "1.5.0",
+    version: "1.6.0",
     config: cfg,
     channels: cfg.channels || {},
     canonicalChannel: canonicalChannel,
@@ -465,6 +532,9 @@
     isValidPickUrl: validPickUrl,
     pickStore: pickStore,
     renderPicks: renderPicks,
+    getChannel: function (element) {
+      return currentChannel(element || null);
+    },
     get renderedPicks() {
       return renderedPicks;
     },
@@ -477,6 +547,8 @@
     },
     mounts: mounts
   };
+
+  bindPickClickTracking();
 
   if (cfg.enabled === false) return;
 
