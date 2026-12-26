@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="뉴트리라이프 노트">
+  <defs>
+    <linearGradient id="nln-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e8a68"/>
+      <stop offset="1" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#nln-bg)"/>
+  <circle cx="48.5" cy="15.5" r="5.5" fill="#fde68a"/>
+  <path d="M32 53V29" fill="none" stroke="#f0fdf4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 33.5c0-8.2 5.6-14 15.2-14.6.5 9.4-5 15.3-15.2 14.6Z" fill="#bbf7d0"/>
+  <path d="M32 44c0-7.2-4.8-12.4-13-13.2-.4 8.3 4.3 13.6 13 13.2Z" fill="#6ee7b7"/>
+</svg>

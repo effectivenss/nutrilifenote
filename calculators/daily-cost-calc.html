@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-048YS5K69L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-048YS5K69L');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>영양제 1알·1일당 가성비 &amp; 상한섭취량 체크 계산기 | 뉴트리라이프 노트</title>
+  <meta name="description" content="영양제 가격과 캡슐 수, 1회 섭취량, 유효성분 함량을 넣으면 1정당 단가·1일 비용·한 달 비용과 하루 섭취량이 상한섭취량의 몇 %인지 바로 계산합니다. 비타민 D와 오메가3 기준 적용.">
+  <meta name="author" content="뉴트리라이프 노트 편집부">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nutrilifenote.com/calculators/daily-cost-calc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="뉴트리라이프 노트">
+  <meta property="og:title" content="영양제 1알·1일당 가성비 &amp; 상한섭취량 체크 계산기">
+  <meta property="og:description" content="1정당 단가, 1일 비용, 한 달 비용과 하루 섭취량이 상한섭취량의 몇 %인지 입력 즉시 계산합니다.">
+  <meta property="og:url" content="https://nutrilifenote.com/calculators/daily-cost-calc.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://nutrilifenote.com/assets/thumbs/daily-cost-calc.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nutrilifenote.com/assets/thumbs/daily-cost-calc.png">
+  <meta name="theme-color" content="#075a42">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "영양제 1알·1일당 가성비 & 상한섭취량 체크 계산기",
+  "url": "https://nutrilifenote.com/calculators/daily-cost-calc.html",
+  "description": "제품 가격·총 캡슐 수·1회 섭취량·유효성분 함량을 입력하면 1정당 단가, 1일 비용, 한 달 비용과 하루 섭취량의 상한섭취량 대비 비율을 계산하는 무료 도구입니다.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "뉴트리라이프 노트 편집부",
+    "url": "https://nutrilifenote.com/"
+  }
+}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container header-top">
+    <a class="brand" href="../index.html" aria-label="뉴트리라이프 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg class="mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#0b7a5c"/><circle cx="48.5" cy="15.5" r="5.5" fill="#fde68a"/><path d="M32 53V29" fill="none" stroke="#f0fdf4" stroke-width="3" stroke-linecap="round"/><path d="M32 33.5c0-8.2 5.6-14 15.2-14.6.5 9.4-5 15.3-15.2 14.6Z" fill="#bbf7d0"/><path d="M32 44c0-7.2-4.8-12.4-13-13.2-.4 8.3 4.3 13.6 13 13.2Z" fill="#6ee7b7"/></svg></span>
+      <span class="brand-text"><strong>뉴트리라이프 노트</strong><small>영양제, 숫자로 읽는 헬스 에디토리얼</small></span>
+    </a>
+    <nav class="utility-nav" aria-label="보조 메뉴">
+      <a href="../calculators/daily-cost-calc.html" aria-current="page">계산기</a>
+      <a href="../about.html">소개</a>
+      <a class="nav-contact" href="../contact.html">문의</a>
+    </nav>
+  </div>
+  <nav class="channel-nav" aria-label="대상별 채널">
+    <div class="container channel-nav-inner">
+      <a class="channel-link" href="../index.html?channel=men#posts" data-channel-link="men"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-4.3 3.5-6.6 7.2-6.6s6.5 2.3 7.2 6.6"/></svg>남성</a>
+      <a class="channel-link" href="../index.html?channel=women#posts" data-channel-link="women"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M7.4 9.8C6.4 6 8.5 3.4 12 3.4s5.6 2.6 4.6 6.4"/><path d="M4.8 20c.7-4.3 3.5-6.6 7.2-6.6s6.5 2.3 7.2 6.6"/></svg>여성</a>
+      <a class="channel-link" href="../index.html?channel=child#posts" data-channel-link="child"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.2" r="3"/><path d="M12 12.2v4.6M12 16.8l-2.9 3.7M12 16.8l2.9 3.7M7.6 14h8.8"/></svg>어린이</a>
+      <a class="channel-link" href="../index.html?channel=senior#posts" data-channel-link="senior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="10.1" cy="8" r="1.1"/><circle cx="13.9" cy="8" r="1.1"/><path d="M4.8 20c.7-4.3 3.5-6.6 7.2-6.6s6.5 2.3 7.2 6.6"/></svg>중장년</a>
+      <a class="channel-link" href="../index.html?channel=pregnancy#posts" data-channel-link="pregnancy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-9.8A4.1 4.1 0 0 1 12 7.9a4.1 4.1 0 0 1 7.2 2.5c0 5.3-7.2 9.8-7.2 9.8Z"/><path d="M12 12.4v3.4M10.3 14.1h3.4"/></svg>임신준비·임산부</a>
+    </div>
+  </nav>
+</header>
+
+<main id="content" class="container calc-page">
+  <div class="page-wrap">
+    <nav class="breadcrumb" aria-label="위치 경로">
+      <a href="../index.html">홈</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">계산기</span>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">1알·1일당 가성비 &amp; 상한섭취량 체크</span>
+    </nav>
+
+    <header class="page-header">
+      <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--brand-700);background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:999px;padding:4px 11px;">무료 계산기</span>
+      <h1>영양제 1알·1일당 가성비 &amp;<br>상한섭취량 체크 계산기</h1>
+      <p class="page-lead">가격과 캡슐 수, 하루에 먹는 양, 1정당 유효성분 함량을 넣으면 <strong>1정당 단가 · 1일 비용 · 한 달 비용</strong>과 하루 섭취량이 <strong>상한섭취량의 몇 %</strong>인지 바로 보여 드립니다. 입력값은 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.</p>
+    </header>
+
+    <section class="calc-card" id="calc" aria-labelledby="calc-title">
+      <div class="calc-head">
+        <span class="kicker">입력 즉시 결과 갱신</span>
+        <h2 id="calc-title">내 영양제로 계산해 보기</h2>
+        <p>제품 라벨의 ‘1회 섭취량·1일 섭취 횟수·기능성분 함량’을 그대로 적으면 됩니다.</p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-fields">
+          <div class="field">
+            <label for="ingredient">성분 종류</label>
+            <select id="ingredient">
+              <option value="vitd" selected>비타민 D</option>
+              <option value="omega3">오메가3 (EPA+DHA 합계)</option>
+              <option value="custom">기타 성분 (상한 직접 입력)</option>
+            </select>
+          </div>
+          <div class="field" id="group-field">
+            <label for="group">연령·대상 (비타민 D 기준)</label>
+            <select id="group">
+              <option value="infant">영아 0~11개월</option>
+              <option value="1-2">1~2세</option>
+              <option value="3-5">3~5세</option>
+              <option value="6-8">6~8세</option>
+              <option value="9-11">9~11세</option>
+              <option value="12-18">12~18세</option>
+              <option value="19-64" selected>19~64세</option>
+              <option value="65+">65세 이상</option>
+              <option value="preg">임신부·수유부</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">제품 가격 (원)</label>
+            <input id="price" type="number" inputmode="numeric" min="0" step="100" value="30000">
+          </div>
+          <div class="field">
+            <label for="count">총 정·캡슐 수 (개)</label>
+            <input id="count" type="number" inputmode="numeric" min="1" step="1" value="180">
+          </div>
+          <div class="field">
+            <label for="perDose">1회 섭취량 (정·캡슐)</label>
+            <input id="perDose" type="number" inputmode="decimal" min="0" step="0.5" value="1">
+          </div>
+          <div class="field">
+            <label for="times">1일 섭취 횟수 (회)</label>
+            <input id="times" type="number" inputmode="decimal" min="0" step="1" value="1">
+          </div>
+          <div class="field">
+            <label for="activeContent">1정당 유효성분 함량</label>
+            <input id="activeContent" type="number" inputmode="decimal" min="0" step="10" value="1000">
+          </div>
+          <div class="field">
+            <label for="unit">함량 단위</label>
+            <select id="unit">
+              <option value="IU" selected>IU</option>
+              <option value="μg">μg (마이크로그램)</option>
+            </select>
+          </div>
+          <div class="field" id="customUlField" hidden>
+            <label for="customUl">참고 상한값 (선택, 같은 단위)</label>
+            <input id="customUl" type="number" inputmode="decimal" min="0" step="1" placeholder="예: 1000">
+            <span class="hint">라벨이나 전문가 안내에서 확인한 1일 상한값을 적으면 대비 비율을 계산합니다.</span>
+          </div>
+          <div class="calc-actions">
+            <button type="button" class="btn btn-outline" id="fillExample">예시 값 넣기</button>
+            <button type="button" class="btn btn-ghost" id="resetCalc">초기화</button>
+          </div>
+        </div>
+
+        <aside class="calc-results" aria-live="polite">
+          <div class="calc-main">
+            <span class="k">1일 비용</span>
+            <span class="v" id="out-dailyCost">—</span>
+            <span class="sub" id="out-dailySub">값을 입력하면 바로 계산됩니다.</span>
+          </div>
+          <ul class="calc-rows">
+            <li><span class="k">1정당 단가</span><span class="v" id="out-unitCost">—</span></li>
+            <li><span class="k">총 복용 가능 기간</span><span class="v" id="out-days">—</span></li>
+            <li><span class="k">한 달(30일) 비용</span><span class="v" id="out-monthCost">—</span></li>
+            <li><span class="k">1일 유효성분 섭취량</span><span class="v" id="out-dailyActive">—</span></li>
+            <li><span class="k" id="ulRowLabel">상한섭취량 대비</span><span class="v" id="out-ulPct">—</span></li>
+            <li id="rowAi"><span class="k">충분섭취량 대비</span><span class="v" id="out-aiPct">—</span></li>
+            <li><span class="k" id="valueRowLabel">1일 유효성분당 가격</span><span class="v" id="out-value">—</span></li>
+          </ul>
+          <div>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="ulBar" style="width:0%"></div></div>
+            <p class="hint" id="out-statusText" style="margin:8px 0 0;font-size:12.5px;color:var(--muted);">기준 대비 비율을 막대로 표시합니다.</p>
+          </div>
+          <p class="hint" id="out-standard" style="margin:0;font-size:12px;line-height:1.55;color:var(--muted);"></p>
+        </aside>
+      </div>
+      <div class="calc-foot">
+        <p>모의 계산 참고용이며 개인의 건강 상태·복용 의약품에 따라 전문가 상담이 필요할 수 있습니다. 상한섭취량은 식품과 다른 영양제를 포함한 하루 총량 기준이므로, 함께 먹는 제품의 함량도 더해 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="calc-legend" aria-labelledby="legend-title">
+      <h2 id="legend-title">이 계산기가 적용한 기준</h2>
+      <ul>
+        <li><strong>비타민 D 충분섭취량·상한섭취량</strong> — 보건복지부·한국영양학회 「2025 한국인 영양소 섭취기준」. 1 μg = 40 IU로 환산합니다.</li>
+        <li><strong>비타민 D 연령별 상한섭취량</strong> — 영아 0~11개월 25 μg, 1~2세 30 μg, 3~5세 35 μg, 6~8세 40 μg, 9~11세 60 μg, 12세 이상 100 μg(4,000 IU).</li>
+        <li><strong>비타민 D 충분섭취량</strong> — 0~11개월·1~11세 5 μg, 12~64세 10 μg, 65세 이상 15 μg, 임신부·수유부 10 μg(해당 연령과 동일).</li>
+        <li><strong>오메가3(EPA+DHA 합계)</strong> — 식약처 「건강기능식품의 기준 및 규격」 기능성별 일일섭취량. 혈중 중성지질 개선·혈행 개선 0.5~2 g, 기억력 개선 0.9~2 g, 건조한 눈 개선 0.6~2.24 g. 오메가3에는 별도의 상한섭취량이 설정되어 있지 않아, 이 계산기는 기능성 기준과 비교합니다.</li>
+        <li><strong>기타 성분</strong> — 상한 기준을 자동으로 판단하지 않습니다. 라벨이나 전문가 안내에서 확인한 값을 직접 입력했을 때만 대비 비율을 표시합니다.</li>
+      </ul>
+    </section>
+
+    <section class="page-body" style="margin-top:26px;">
+      <h2>계산 결과 읽는 법</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <caption>결과 항목별 의미</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">계산식</th>
+              <th scope="col">활용법</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="항목">1정당 단가</td>
+              <td data-label="계산식">제품 가격 ÷ 총 정·캡슐 수</td>
+              <td data-label="활용법">용량이 다른 제품을 같은 잣대로 비교할 때</td>
+            </tr>
+            <tr>
+              <td data-label="항목">1일 비용</td>
+              <td data-label="계산식">1정당 단가 × (1회 섭취량 × 1일 횟수)</td>
+              <td data-label="활용법">하루에 실제로 나가는 비용</td>
+            </tr>
+            <tr>
+              <td data-label="항목">1일 유효성분 섭취량</td>
+              <td data-label="계산식">1정당 함량 × 하루 섭취 정 수</td>
+              <td data-label="활용법">상한섭취량·기능성 기준과 견주는 값</td>
+            </tr>
+            <tr>
+              <td data-label="항목">1일 유효성분당 가격</td>
+              <td data-label="계산식">1일 비용 ÷ (1일 유효성분 ÷ 1,000)</td>
+              <td data-label="활용법">비타민 D는 1,000 IU당, 오메가3는 1 g당 단가로 비교</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">예: 30,000원짜리 비타민 D 180정 제품을 하루 1정 먹고 1정당 1,000 IU라면, 1정당 단가 약 167원 · 1일 167원 · 하루 25 μg(1,000 IU)으로 19~64세 상한섭취량(100 μg)의 25%, 충분섭취량(10 μg)의 250%입니다.</p>
+    </section>
+
+    <section class="sources" aria-labelledby="calc-sources-title">
+      <h2 id="calc-sources-title">공식 출처</h2>
+      <ul>
+        <li>보건복지부 — <a href="https://www.mohw.go.kr/board.es?act=view&bid=0019&list_no=1488446&mid=a10411010200&tag=" rel="noopener noreferrer" target="_blank">2025 한국인 영양소 섭취기준 배포</a></li>
+        <li>보건복지부 — <a href="https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1488441&mid=a10503000000" rel="noopener noreferrer" target="_blank">영양소 적정 섭취기준 개정 보도자료(2025.12.31)</a></li>
+        <li>식품안전나라 — <a href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs987&menu_grp=MENU_NEW01&menu_no=2660&ntctxt_no=1048672" rel="noopener noreferrer" target="_blank">건강기능식품 원료별 정보: 비타민 D</a></li>
+        <li>식품안전나라 — <a href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs091601&menu_no=3862&ntctxt_no=1096643" rel="noopener noreferrer" target="_blank">식품 통계 이야기: 오메가3 기능성별 일일섭취량</a></li>
+        <li>식품의약품안전처 — <a href="https://www.mfds.go.kr/brd/m_74/view.do?seq=44233" rel="noopener noreferrer" target="_blank">건강기능식품 기능성 원료 기술문서(모노그래프): EPA 및 DHA 함유 유지</a></li>
+        <li>국가법령정보센터 — <a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000255996" rel="noopener noreferrer" target="_blank">건강기능식품의 기준 및 규격</a></li>
+      </ul>
+      <span class="src-date">링크 확인일: 2026년 12월 26일. 기준은 변경될 수 있으니 최신 고시·안내를 함께 확인하세요.</span>
+    </section>
+
+    <section class="related-wrap" aria-labelledby="calc-related-title">
+      <h2 id="calc-related-title">계산기를 활용하면 좋은 글</h2>
+      <div class="related-grid">
+        <a class="related-card" href="../posts/vitamin-d-ul-guide.html">
+          <span class="rc-kicker">비타민 D</span>
+          <strong>비타민 D 함량·상한섭취량 기준표 — 1,000 IU는 몇 μg?</strong>
+          <small>IU·μg 환산과 연령별 기준표, 영양성분표 읽는 법</small>
+        </a>
+        <a class="related-card" href="../posts/omega3-epa-dha-compare.html">
+          <span class="rc-kicker">오메가3</span>
+          <strong>오메가3 선택 기준 — EPA+DHA 합계, 1알당 단가, 산패·인증 확인법</strong>
+          <small>기능성별 일일섭취량과 산가·과산화물가 규격</small>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><svg class="mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#0b7a5c"/><circle cx="48.5" cy="15.5" r="5.5" fill="#fde68a"/><path d="M32 53V29" fill="none" stroke="#f0fdf4" stroke-width="3" stroke-linecap="round"/><path d="M32 33.5c0-8.2 5.6-14 15.2-14.6.5 9.4-5 15.3-15.2 14.6Z" fill="#bbf7d0"/><path d="M32 44c0-7.2-4.8-12.4-13-13.2-.4 8.3 4.3 13.6 13 13.2Z" fill="#6ee7b7"/></svg></span>
+      <strong>뉴트리라이프 노트</strong>
+    </div>
+    <p class="footer-desc">영양제의 함량·상한섭취량·가성비를 공식 기준과 숫자로 비교하는 온라인 헬스 매거진.</p>
+    <nav class="footer-nav" aria-label="사이트 안내">
+      <a href="../index.html">홈</a>
+      <a href="../calculators/daily-cost-calc.html">1알 가성비 계산기</a>
+      <a href="../about.html">편집 원칙</a>
+      <a href="../contact.html">문의</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="footer-contact">문의: <a href="mailto:effective0209@gmail.com">effective0209@gmail.com</a></p>
+    <p class="footer-disclosure">이 사이트는 쿠팡 파트너스 등 제휴 프로그램 활동의 일환으로 일정액의 수수료를 제공받을 수 있으며, Google Analytics(GA4)로 방문 통계를 수집합니다.</p>
+    <p class="footer-disclaimer">본 사이트의 콘텐츠는 일반적인 정보 제공을 목적으로 하며 의학적 진단·치료·처방을 대신하지 않습니다. 건강 상태와 복용 중인 의약품에 따라 필요량이 달라질 수 있으니 섭취 전 전문가와 상담하시기 바랍니다.</p>
+    <p class="footer-bottom">© 2026 뉴트리라이프 노트. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var fmtWon = function (n) { return Math.round(n).toLocaleString("ko-KR") + "원"; };
+  var fmtNum = function (n, digits) {
+    var v = Math.round(n * Math.pow(10, digits)) / Math.pow(10, digits);
+    return v.toLocaleString("ko-KR", { maximumFractionDigits: digits });
+  };
+
+  var VITD_GROUPS = {
+    "infant": { label: "영아 0~11개월", ai: 5, ul: 25 },
+    "1-2": { label: "1~2세", ai: 5, ul: 30 },
+    "3-5": { label: "3~5세", ai: 5, ul: 35 },
+    "6-8": { label: "6~8세", ai: 5, ul: 40 },
+    "9-11": { label: "9~11세", ai: 5, ul: 60 },
+    "12-18": { label: "12~18세", ai: 10, ul: 100 },
+    "19-64": { label: "19~64세", ai: 10, ul: 100 },
+    "65+": { label: "65세 이상", ai: 15, ul: 100 },
+    "preg": { label: "임신부·수유부", ai: 10, ul: 100 }
+  };
+
+  var UNIT_OPTIONS = {
+    vitd: [
+      { value: "IU", label: "IU" },
+      { value: "μg", label: "μg (마이크로그램)" }
+    ],
+    omega3: [
+      { value: "mg", label: "mg (밀리그램)" },
+      { value: "g", label: "g (그램)" }
+    ],
+    custom: [
+      { value: "mg", label: "mg" },
+      { value: "g", label: "g" },
+      { value: "μg", label: "μg" },
+      { value: "IU", label: "IU" }
+    ]
+  };
+
+  var EXAMPLES = {
+    vitd: { price: 30000, count: 180, perDose: 1, times: 1, content: 1000, unit: "IU", group: "19-64" },
+    omega3: { price: 36000, count: 120, perDose: 2, times: 1, content: 600, unit: "mg", group: "19-64" },
+    custom: { price: 25000, count: 60, perDose: 1, times: 1, content: 500, unit: "mg", group: "19-64", customUl: 1000 }
+  };
+
+  var el = {
+    ingredient: $("ingredient"), group: $("group"), groupField: $("group-field"),
+    price: $("price"), count: $("count"), perDose: $("perDose"), times: $("times"),
+    content: $("activeContent"), unit: $("unit"), customUl: $("customUl"), customUlField: $("customUlField"),
+    dailyCost: $("out-dailyCost"), dailySub: $("out-dailySub"), unitCost: $("out-unitCost"),
+    days: $("out-days"), monthCost: $("out-monthCost"), dailyActive: $("out-dailyActive"),
+    ulRowLabel: $("ulRowLabel"), ulPct: $("out-ulPct"), rowAi: $("rowAi"), aiPct: $("out-aiPct"),
+    valueRowLabel: $("valueRowLabel"), value: $("out-value"), ulBar: $("ulBar"),
+    statusText: $("out-statusText"), standard: $("out-standard")
+  };
+
+  function num(input) {
+    var v = parseFloat(input.value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+
+  function setUnitOptions(kind) {
+    var opts = UNIT_OPTIONS[kind];
+    var current = el.unit.value;
+    el.unit.innerHTML = "";
+    opts.forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o.value;
+      opt.textContent = o.label;
+      el.unit.appendChild(opt);
+    });
+    var keep = opts.some(function (o) { return o.value === current; });
+    el.unit.value = keep ? current : opts[0].value;
+  }
+
+  function syncFields() {
+    var kind = el.ingredient.value;
+    el.groupField.hidden = kind !== "vitd";
+    el.customUlField.hidden = kind !== "custom";
+    if (kind === "vitd") {
+      el.ulRowLabel.textContent = "상한섭취량 대비";
+      el.rowAi.hidden = false;
+      el.valueRowLabel.textContent = "1,000 IU당 가격";
+    } else if (kind === "omega3") {
+      el.ulRowLabel.textContent = "기능성 기준(2 g) 대비";
+      el.rowAi.hidden = true;
+      el.valueRowLabel.textContent = "EPA+DHA 1 g당 가격";
+    } else {
+      el.ulRowLabel.textContent = "참고 상한값 대비";
+      el.rowAi.hidden = true;
+      el.valueRowLabel.textContent = "1,000 단위당 가격";
+    }
+  }
+
+  function setStatus(text, cls) {
+    el.statusText.textContent = text;
+    el.statusText.className = "hint";
+    el.statusText.style.fontWeight = "700";
+    if (cls === "ok") el.statusText.style.color = "#166534";
+    else if (cls === "warn") el.statusText.style.color = "#92400e";
+    else if (cls === "over") el.statusText.style.color = "#991b1b";
+    else el.statusText.style.color = "var(--muted)";
+  }
+
+  function setBar(pct, over) {
+    el.ulBar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    el.ulBar.classList.toggle("is-over", !!over);
+  }
+
+  function clearToDash(message) {
+    el.dailyCost.textContent = "—";
+    el.dailySub.textContent = message || "값을 입력하면 바로 계산됩니다.";
+    el.unitCost.textContent = "—";
+    el.days.textContent = "—";
+    el.monthCost.textContent = "—";
+    el.dailyActive.textContent = "—";
+    el.ulPct.textContent = "—";
+    el.aiPct.textContent = "—";
+    el.value.textContent = "—";
+    el.standard.textContent = "";
+    setBar(0, false);
+    setStatus("기준 대비 비율을 막대로 표시합니다.", "none");
+  }
+
+  function calc() {
+    syncFields();
+    var kind = el.ingredient.value;
+    var price = num(el.price), count = num(el.count);
+    var perDose = num(el.perDose), times = num(el.times);
+    var content = num(el.content);
+    var dailyUnits = perDose * times;
+
+    if (!(price > 0) || !(count > 0) || !(dailyUnits > 0)) {
+      clearToDash("가격·총 수량·1회 섭취량·1일 횟수를 입력해 주세요.");
+      return;
+    }
+
+    var unitCost = price / count;
+    var dailyCost = unitCost * dailyUnits;
+    var monthCost = dailyCost * 30;
+    var daysSupply = Math.floor(count / dailyUnits);
+
+    el.unitCost.textContent = fmtWon(unitCost);
+    el.days.textContent = daysSupply > 0 ? daysSupply.toLocaleString("ko-KR") + "일" : "1일 미만";
+    el.monthCost.textContent = fmtWon(monthCost);
+    el.dailyCost.textContent = fmtWon(dailyCost);
+    el.dailySub.textContent = "1정당 " + fmtWon(unitCost) + " × 하루 " + fmtNum(dailyUnits, 2) + "정 기준";
+
+    if (kind === "vitd") {
+      var g = VITD_GROUPS[el.group.value] || VITD_GROUPS["19-64"];
+      var perUnitMcg = el.unit.value === "IU" ? 0.025 : 1;
+      var dailyMcg = content * dailyUnits * perUnitMcg;
+      var dailyIU = dailyMcg * 40;
+      var ulPct = dailyMcg / g.ul * 100;
+      var aiPct = dailyMcg / g.ai * 100;
+
+      el.dailyActive.textContent = fmtNum(dailyMcg, 1) + " μg (" + fmtNum(dailyIU, 0) + " IU)";
+      el.ulPct.textContent = fmtNum(ulPct, 0) + "%";
+      el.aiPct.textContent = fmtNum(aiPct, 0) + "%";
+      el.value.textContent = dailyIU > 0 ? fmtWon(dailyCost / (dailyIU / 1000)) : "—";
+      el.standard.textContent = g.label + " 상한 " + g.ul + " μg(" + fmtNum(g.ul * 40, 0) + " IU) · 충분섭취량 " + g.ai + " μg(" + fmtNum(g.ai * 40, 0) + " IU) 기준 — 2025 한국인 영양소 섭취기준";
+
+      if (dailyMcg === 0) {
+        setBar(0, false);
+        setStatus("함량을 입력하면 상한섭취량 대비 비율을 계산합니다.", "none");
+      } else if (ulPct > 100) {
+        setBar(100, true);
+        setStatus("상한섭취량 초과 — 하루 " + fmtNum(dailyMcg, 1) + " μg으로 " + g.label + " 상한(" + g.ul + " μg)의 " + fmtNum(ulPct, 0) + "%입니다. 복용 전 전문가와 상담하세요.", "over");
+      } else if (ulPct >= 80) {
+        setBar(ulPct, false);
+        setStatus("상한섭취량의 80% 이상 — 상한의 " + fmtNum(ulPct, 0) + "%. 다른 제품이나 식품의 비타민 D까지 더해 확인하세요.", "warn");
+      } else {
+        setBar(ulPct, false);
+        setStatus("상한섭취량 이내 — 상한의 " + fmtNum(ulPct, 0) + "% 수준입니다.", "ok");
+      }
+      return;
+    }
+
+    if (kind === "omega3") {
+      var perUnitMg = el.unit.value === "g" ? 1000 : 1;
+      var dailyMg = content * dailyUnits * perUnitMg;
+      var pct2g = dailyMg / 2000 * 100;
+      var pct224 = dailyMg / 2240 * 100;
+
+      el.dailyActive.textContent = fmtNum(dailyMg, 0) + " mg";
+      el.ulPct.textContent = fmtNum(pct2g, 0) + "%";
+      el.aiPct.textContent = "—";
+      el.value.textContent = dailyMg > 0 ? fmtWon(dailyCost / (dailyMg / 1000)) : "—";
+      el.standard.textContent = "식약처 기능성별 일일섭취량(EPA+DHA 합): 혈중 중성지질 개선·혈행 개선 0.5~2 g, 기억력 개선 0.9~2 g, 건조한 눈 개선 0.6~2.24 g. 오메가3에는 별도의 상한섭취량이 설정되어 있지 않습니다.";
+
+      if (dailyMg === 0) {
+        setBar(0, false);
+        setStatus("함량을 입력하면 기능성 기준과 비교합니다.", "none");
+      } else if (dailyMg < 500) {
+        setBar(pct2g, false);
+        setStatus("기능성 인정 최소량(0.5 g) 미만 — 하루 " + fmtNum(dailyMg, 0) + " mg입니다. 제품 라벨의 1일 섭취량을 확인하세요.", "none");
+      } else if (dailyMg <= 2000) {
+        setBar(pct2g, false);
+        setStatus("기능성 기준 이내 — 하루 " + fmtNum(dailyMg, 0) + " mg(0.5~2 g 범위)입니다.", "ok");
+      } else if (dailyMg <= 2240) {
+        setBar(pct224, false);
+        setStatus("혈행 기준(2 g) 초과 · 건조한 눈 기준(2.24 g) 이내 — 하루 " + fmtNum(dailyMg, 0) + " mg입니다.", "warn");
+      } else {
+        setBar(100, true);
+        setStatus("기능성 인정 일일섭취량 상한(2.24 g) 초과 — 하루 " + fmtNum(dailyMg, 0) + " mg입니다. 제품 표시 섭취량을 다시 확인하세요.", "over");
+      }
+      return;
+    }
+
+    // custom
+    var customUl = num(el.customUl);
+    var rawDaily = content * dailyUnits;
+    el.dailyActive.textContent = rawDaily > 0 ? fmtNum(rawDaily, 2) + " " + el.unit.value : "—";
+    el.aiPct.textContent = "—";
+    el.value.textContent = rawDaily > 0 ? fmtWon(dailyCost / (rawDaily / 1000)) : "—";
+    el.ulPct.textContent = customUl > 0 && rawDaily > 0 ? fmtNum(rawDaily / customUl * 100, 0) + "%" : "—";
+    el.standard.textContent = "기타 성분은 상한 기준을 자동으로 판단하지 않습니다. 참고 상한값을 직접 입력한 경우에만 대비 비율을 표시합니다.";
+
+    if (rawDaily === 0) {
+      setBar(0, false);
+      setStatus("함량을 입력하면 1일 섭취량당 가격을 계산합니다.", "none");
+    } else if (!(customUl > 0)) {
+      setBar(0, false);
+      setStatus("참고 상한값을 입력하면 대비 비율을 계산합니다.", "none");
+    } else {
+      var cPct = rawDaily / customUl * 100;
+      if (cPct > 100) {
+        setBar(100, true);
+        setStatus("입력한 참고 상한값 초과 — " + fmtNum(cPct, 0) + "%입니다. 전문가와 상담하세요.", "over");
+      } else if (cPct >= 80) {
+        setBar(cPct, false);
+        setStatus("참고 상한값에 가깝습니다 — " + fmtNum(cPct, 0) + "%.", "warn");
+      } else {
+        setBar(cPct, false);
+        setStatus("참고 상한값 이내 — " + fmtNum(cPct, 0) + "% 수준입니다.", "ok");
+      }
+    }
+  }
+
+  function fillExample() {
+    var kind = el.ingredient.value;
+    var ex = EXAMPLES[kind];
+    el.price.value = ex.price;
+    el.count.value = ex.count;
+    el.perDose.value = ex.perDose;
+    el.times.value = ex.times;
+    el.content.value = ex.content;
+    setUnitOptions(kind);
+    el.unit.value = ex.unit;
+    el.group.value = ex.group;
+    if (kind === "custom") el.customUl.value = ex.customUl; else el.customUl.value = "";
+    calc();
+  }
+
+  function resetAll() {
+    el.price.value = "";
+    el.count.value = "";
+    el.perDose.value = "";
+    el.times.value = "";
+    el.content.value = "";
+    el.customUl.value = "";
+    calc();
+  }
+
+  el.ingredient.addEventListener("change", function () {
+    setUnitOptions(el.ingredient.value);
+    if (el.ingredient.value === "vitd") el.content.value = 1000;
+    else if (el.ingredient.value === "omega3") el.content.value = 600;
+    else el.content.value = 500;
+    calc();
+  });
+
+  [el.group, el.unit].forEach(function (s) { s.addEventListener("change", calc); });
+  [el.price, el.count, el.perDose, el.times, el.content, el.customUl].forEach(function (i) {
+    i.addEventListener("input", calc);
+    i.addEventListener("change", calc);
+  });
+  $("fillExample").addEventListener("click", fillExample);
+  $("resetCalc").addEventListener("click", resetAll);
+
+  setUnitOptions("vitd");
+  calc();
+})();
+</script>
+</body>
+</html>
