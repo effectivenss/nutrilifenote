@@ -9,7 +9,7 @@
  *   4) 해당 없음 → 기본값 "" (허브·공통 페이지)
  *
  * 추천 카드(.cp-pick-cards)는 검증된 https 링크만 그립니다.
- *   link.coupang.com / *.coupang.com / smartstore.naver.com 만 허용하고,
+ *   link.coupang.com / *.coupang.com / smartstore.naver.com / vitalizm.kr 만 허용하고,
  *   http:·javascript:·그 밖의 도메인은 거부합니다.
  *   HTML의 .cp-pick-grid 안에 정적 카드(.cp-pick-card)를 미리 써 두면,
  *   설정 누락·스크립트 캐시 불일치·JS 차단 시에도 그 카드를 지우지 않고 그대로 노출합니다.
@@ -222,7 +222,7 @@
     return String(value == null ? "" : value).replace(/^\s+|\s+$/g, "");
   }
 
-  // 승인된 링크만 허용: https 이고 호스트가 link.coupang.com / *.coupang.com 또는 smartstore.naver.com
+  // 승인된 링크만 허용: https 이고 호스트가 link.coupang.com / *.coupang.com / smartstore.naver.com / vitalizm.kr
   function pickStore(raw) {
     var value = cleanText(raw);
     if (!value || /\s/.test(value)) return "";
@@ -237,6 +237,7 @@
     var host = String(parsed.hostname || "").toLowerCase();
     if (host === "link.coupang.com" || host === "coupang.com" || /(^|\.)coupang\.com$/.test(host)) return "coupang";
     if (host === "smartstore.naver.com") return "naver";
+    if (host === "vitalizm.kr" || /(^|\.)vitalizm\.kr$/.test(host)) return "labs";
     return "";
   }
 
@@ -246,7 +247,9 @@
   }
 
   function pickCta(store) {
-    return store === "naver" ? "공식 스토어에서 보기 →" : "쿠팡에서 보기 →";
+    if (store === "naver") return "공식 스토어에서 보기 →";
+    if (store === "labs") return "공식몰에서 보기 →";
+    return "쿠팡에서 보기 →";
   }
 
   function normalizePoints(pick) {

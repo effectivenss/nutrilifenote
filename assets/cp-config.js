@@ -29,7 +29,7 @@
  * - picks          : 글 슬러그별 추천 카드 1~3개.
  *   각 카드 = { badge, name, spec, points, note, url }
  *   - 글 HTML 의 <section class="cp-pick-cards" data-cp-picks="글-슬러그"> 와 연결됩니다.
- *   - url 이 비어 있거나 승인된 링크(https, link.coupang.com / coupang.com / smartstore.naver.com 호스트)가
+ *   - url 이 비어 있거나 승인된 링크(https, link.coupang.com / coupang.com / smartstore.naver.com / vitalizm.kr 호스트)가
  *     아니면 그 카드는 그리지 않습니다. 보이는 카드가 하나도 없으면 .cp-pick-cards
  *     영역 전체를 hidden 으로 두어 죽은 링크·빈 상자가 생기지 않습니다.
  *   - points : 카드에 짧게 보여 줄 핵심 숫자·구성 (최대 4줄, 선택 항목)
@@ -259,7 +259,7 @@ window.NUTRI_CP_CONFIG = {
           "비타민D 2 μg(1일 영양성분 기준치 20%)까지 한 포에"
         ],
         note: "석류추출물(제2015-28호)과 6년근 홍삼을 한 포에 담은 갱년기 여성용 복합 기능성 — 지표성분 Ellagic acid 1.14 mg",
-        url: "https://smartstore.naver.com/120labs"
+        url: "https://vitalizm.kr/shop_view/?idx=4"
       }
     ]
   },

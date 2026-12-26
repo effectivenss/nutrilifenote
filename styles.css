@@ -681,7 +681,7 @@ h1, h2, h3, h4 {
 .post-thumb img { width: 100%; display: block; aspect-ratio: 1200 / 630; object-fit: cover; }
 
 .post-body { font-size: 17px; line-height: 1.84; }
-.post-body > p { margin: 0 0 18px; }
+.post-body > p { margin: 0 0 20px; }
 .post-body h2 {
   position: relative;
   font-family: var(--serif);
@@ -765,7 +765,45 @@ h1, h2, h3, h4 {
   color: var(--brand-700);
   margin-bottom: 5px;
 }
-.callout p { margin: 0; font-size: 16px; line-height: 1.76; }
+.callout p { margin: 0 0 8px; font-size: 16px; line-height: 1.76; }
+.callout p:last-child { margin-bottom: 0; }
+.callout p.tldr-intro {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.62;
+  color: #083a2b;
+  margin: 2px 0 8px;
+}
+.callout p.tldr-item {
+  font-size: 16.5px;
+  line-height: 1.6;
+  margin: 0 0 4px;
+}
+.callout p.tldr-item:last-of-type { margin-bottom: 0; }
+.callout p.tldr-intro strong,
+.callout p.tldr-item strong {
+  color: var(--brand-700);
+  background: linear-gradient(transparent 60%, #c9efdb 60%);
+  padding: 0 2px;
+}
+.callout p.tldr-core {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.58;
+  letter-spacing: -.01em;
+  color: #083a2b;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--brand-700);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 4px 0 12px;
+}
+.callout p.tldr-core strong {
+  color: var(--brand-700);
+  background: linear-gradient(transparent 60%, #c9efdb 60%);
+  padding: 0 2px;
+}
 
 .note-box, .warn-box {
   border-radius: 14px;
@@ -1430,6 +1468,9 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   .post-header h1 { font-size: clamp(25px, 7.4vw, 32px); }
   .post-lead { font-size: 16.5px; }
   .post-body { font-size: 16.5px; }
+  .post-body > p { margin-bottom: 16px; }
+  .callout p.tldr-intro, .callout p.tldr-item { font-size: 15.5px; }
+  .callout p.tldr-core { font-size: 17px; padding: 9px 12px; }
   .post-body h2 { margin-top: 42px; }
   .post-thumb { border-radius: 14px; margin: 18px 0 20px; }
 
