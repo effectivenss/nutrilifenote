@@ -8,6 +8,10 @@
  *   3) URL 쿼리 ?channel=...
  *   4) 해당 없음 → 기본값 "" (허브·공통 페이지)
  *
+ * 추천 카드(.cp-pick-cards)는 검증된 https 링크만 그립니다.
+ *   link.coupang.com / *.coupang.com / smartstore.naver.com 만 허용하고,
+ *   http:·javascript:·그 밖의 도메인은 거부합니다.
+ *
  * 검수·디버그용 API: window.NutriCpWidget
  *   - resolve(options?)   현재 페이지(또는 넘긴 element/pathname/search)의 채널 해석 결과
  *   - getConfig(channel)  채널 키·별칭 → { channel, subId, tsource }
@@ -201,7 +205,7 @@
         record.mounted = true;
         el.setAttribute("data-cp-mounted", "true");
       } catch (err) {
-        /* 위젯을 표시하지 못해도 본문과 계산기는 그대로 동작합니다. */
+        /* 위젯을 표시하지 못해도 본문과 추천 카드는 그대로 동작합니다. */
         record.error = String((err && err.message) || err);
       }
     }
@@ -216,8 +220,8 @@
     return String(value == null ? "" : value).replace(/^\s+|\s+$/g, "");
   }
 
-  // 승인된 쿠팡 링크만 허용: https 이고 호스트가 link.coupang.com 또는 *.coupang.com
-  function validPickUrl(raw) {
+  // 승인된 링크만 허용: https 이고 호스트가 link.coupang.com / *.coupang.com 또는 smartstore.naver.com
+  function pickStore(raw) {
     var value = cleanText(raw);
     if (!value || /\s/.test(value)) return "";
     var parsed;
@@ -227,9 +231,30 @@
       return "";
     }
     if (parsed.protocol !== "https:") return "";
+    if (parsed.port || parsed.username || parsed.password) return "";
     var host = String(parsed.hostname || "").toLowerCase();
-    if (host !== "link.coupang.com" && host !== "coupang.com" && !/(^|\.)coupang\.com$/.test(host)) return "";
-    return parsed.href;
+    if (host === "link.coupang.com" || host === "coupang.com" || /(^|\.)coupang\.com$/.test(host)) return "coupang";
+    if (host === "smartstore.naver.com") return "naver";
+    return "";
+  }
+
+  function validPickUrl(raw) {
+    if (!pickStore(raw)) return "";
+    return new URL(cleanText(raw)).href;
+  }
+
+  function pickCta(store) {
+    return store === "naver" ? "공식 스토어에서 보기 →" : "쿠팡에서 보기 →";
+  }
+
+  function normalizePoints(pick) {
+    if (!pick || !Array.isArray(pick.points)) return [];
+    var out = [];
+    for (var i = 0; i < pick.points.length && out.length < 4; i++) {
+      var line = cleanText(pick.points[i]);
+      if (line) out.push(line);
+    }
+    return out;
   }
 
   function normalizePick(pick) {
@@ -243,7 +268,9 @@
       badge: badge,
       name: name || badge,
       spec: cleanText(pick.spec),
+      points: normalizePoints(pick),
       note: cleanText(pick.note),
+      store: pickStore(pick.url),
       url: url
     };
   }
@@ -272,6 +299,17 @@
       link.appendChild(spec);
     }
 
+    if (pick.points && pick.points.length) {
+      var points = document.createElement("ul");
+      points.className = "cp-pick-points";
+      for (var p = 0; p < pick.points.length; p++) {
+        var item = document.createElement("li");
+        item.textContent = pick.points[p];
+        points.appendChild(item);
+      }
+      link.appendChild(points);
+    }
+
     if (pick.note) {
       var note = document.createElement("span");
       note.className = "cp-pick-note";
@@ -281,7 +319,7 @@
 
     var cta = document.createElement("span");
     cta.className = "cp-pick-cta";
-    cta.textContent = "쿠팡에서 보기 →";
+    cta.textContent = pickCta(pick.store);
     link.appendChild(cta);
 
     return link;
@@ -326,12 +364,13 @@
   }
 
   window.NutriCpWidget = {
-    version: "1.2.0",
+    version: "1.3.0",
     config: cfg,
     channels: cfg.channels || {},
     canonicalChannel: canonicalChannel,
     resolve: resolve,
     isValidPickUrl: validPickUrl,
+    pickStore: pickStore,
     renderPicks: renderPicks,
     get renderedPicks() {
       return renderedPicks;

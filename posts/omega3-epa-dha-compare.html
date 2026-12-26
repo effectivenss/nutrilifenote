@@ -62,39 +62,16 @@
   "isAccessibleForFree": true
 }
   </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "오메가3 1알·1 g당 가성비 계산기",
-  "url": "https://nutrilifenote.com/posts/omega3-epa-dha-compare.html#omega3-calc",
-  "description": "오메가3 제품의 가격·총 캡슐 수·하루 섭취량·1캡슐당 EPA+DHA 함량을 입력하면 1캡슐당 단가, 1일 비용, 1일 EPA+DHA 합계와 1 g당 가격을 계산합니다.",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "Web",
-  "browserRequirements": "Requires JavaScript",
-  "inLanguage": "ko-KR",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW"
-  },
-  "isPartOf": {
-    "@id": "https://nutrilifenote.com/"
-  }
-}
-  </script>
 </head>
 <body class="page-post">
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
 <header class="site-header">
   <div class="container header-top">
     <a class="brand" href="../index.html" aria-label="뉴트리라이프 노트 홈">
-      <span class="brand-mark" aria-hidden="true"><svg class="mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#0b7a5c"/><circle cx="48.5" cy="15.5" r="5.5" fill="#fde68a"/><path d="M32 53V29" fill="none" stroke="#f0fdf4" stroke-width="3" stroke-linecap="round"/><path d="M32 33.5c0-8.2 5.6-14 15.2-14.6.5 9.4-5 15.3-15.2 14.6Z" fill="#bbf7d0"/><path d="M32 44c0-7.2-4.8-12.4-13-13.2-.4 8.3 4.3 13.6 13 13.2Z" fill="#6ee7b7"/></svg></span>
-      <span class="brand-text"><strong>뉴트리라이프 노트</strong><small>영양제, 숫자로 읽는 헬스 에디토리얼</small></span>
+      <span class="brand-mark" aria-hidden="true"><svg class="mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#0b5a43"/><circle cx="48.5" cy="15.5" r="5.5" fill="#f3d48a"/><path d="M32 53V29" fill="none" stroke="#f0fdf4" stroke-width="3" stroke-linecap="round"/><path d="M32 33.5c0-8.2 5.6-14 15.2-14.6.5 9.4-5 15.3-15.2 14.6Z" fill="#bbf7d0"/><path d="M32 44c0-7.2-4.8-12.4-13-13.2-.4 8.3 4.3 13.6 13 13.2Z" fill="#6ee7b7"/></svg></span>
+      <span class="brand-text"><strong>뉴트리라이프 노트</strong><small>HEALTH &amp; DERMA EDITORIAL · 영양제, 숫자로 읽는 법</small></span>
     </a>
     <nav class="utility-nav" aria-label="보조 메뉴">
-      <a href="../calculators/daily-cost-calc.html">계산기</a>
       <a href="../about.html">소개</a>
       <a class="nav-contact" href="../contact.html">문의</a>
     </nav>
@@ -127,6 +104,7 @@
         <span class="pill pill-channel">중장년</span>
         <span class="pill pill-tag">눈·시력</span>
         <span class="pill pill-tag">피로·간</span>
+        <span class="pill pill-tag">혈행·순환</span>
       </div>
       <h1>오메가3 선택 기준 — EPA+DHA 합계 함량, 1알당 단가 계산과 산패·인증 확인법</h1>
       <p class="post-lead">“오메가3 1,000 mg”이라고 적힌 제품이 실제로는 EPA와 DHA를 합쳐 300 mg밖에 담지 않았을 수 있습니다. 오메가3는 총 오일량이 아니라 <strong>EPA+DHA 합계</strong>로 비교해야 합니다. 식약처가 정한 기능성별 일일섭취량과 산패 지표 규격, 1알·1 g당 가격을 계산하는 방법을 차근차근 정리했습니다.</p>
@@ -494,54 +472,6 @@
 
       <p>1캡슐당 단가는 제품 C가 가장 싸지만, 1 g당 가격으로 바꾸면 제품 B가 358원으로 가장 저렴합니다. 제품 C는 기능성 인정 최소량(0.5 g)에도 미치지 않습니다. 반대로 제품 A는 1 g당 500원으로 조금 비싸지만, 하루 2캡슐로 세 가지 기준을 모두 채웁니다. 내가 원하는 기준 범위에 들어오는 제품들만 남긴 뒤 1 g당 가격을 비교하는 것이 순서입니다.</p>
 
-      <div class="calc-card" id="omega3-calc">
-        <div class="calc-head">
-          <span class="kicker">바로 계산 · 오메가3</span>
-          <h3>내 오메가3 제품, 1알 가성비와 1 g당 가격 계산</h3>
-          <p>가격·총 캡슐 수·하루 섭취량·1캡슐당 EPA+DHA 합계를 넣으면 결과가 즉시 바뀝니다.</p>
-        </div>
-        <div class="calc-body">
-          <div class="calc-fields">
-            <div class="field">
-              <label for="om-price">제품 가격 (원)</label>
-              <input id="om-price" type="number" inputmode="numeric" min="0" step="100" value="36000">
-            </div>
-            <div class="field">
-              <label for="om-count">총 캡슐 수 (개)</label>
-              <input id="om-count" type="number" inputmode="numeric" min="1" step="1" value="120">
-            </div>
-            <div class="field">
-              <label for="om-day">하루 섭취량 (캡슐)</label>
-              <input id="om-day" type="number" inputmode="decimal" min="0" step="0.5" value="2">
-            </div>
-            <div class="field">
-              <label for="om-content">1캡슐당 EPA+DHA 합계 (mg)</label>
-              <input id="om-content" type="number" inputmode="decimal" min="0" step="10" value="600">
-            </div>
-          </div>
-          <aside class="calc-results" aria-live="polite">
-            <div class="calc-main">
-              <span class="k">1일 비용</span>
-              <span class="v" id="om-out-daycost">600원</span>
-              <span class="sub" id="om-out-sub">1캡슐당 300원 × 하루 2캡슐</span>
-            </div>
-            <ul class="calc-rows">
-              <li><span class="k">1캡슐당 단가</span><span class="v" id="om-out-unit">300원</span></li>
-              <li><span class="k">한 달(30일) 비용</span><span class="v" id="om-out-month">18,000원</span></li>
-              <li><span class="k">1일 EPA+DHA 합계</span><span class="v" id="om-out-active">1,200 mg (1.2 g)</span></li>
-              <li><span class="k">기능성 기준(2 g) 대비</span><span class="v" id="om-out-pct">60%</span></li>
-              <li><span class="k">EPA+DHA 1 g당 가격</span><span class="v" id="om-out-value">500원</span></li>
-            </ul>
-            <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="om-bar" style="width:60%"></div></div>
-            <p class="hint" id="om-status" style="margin:0;font-weight:700;color:#166534;">기능성 기준 이내 — 하루 1,200 mg(0.5~2 g 범위)입니다.</p>
-          </aside>
-        </div>
-        <div class="calc-foot">
-          <p>모의 계산 참고용이며 개인의 건강 상태·복용 의약품에 따라 전문가 상담이 필요할 수 있습니다.</p>
-          <a class="more-link" href="../calculators/daily-cost-calc.html">비타민 D까지 계산하는 전체 계산기 →</a>
-        </div>
-      </div>
-
       <h2 id="s7">복용 전 주의사항과 체크리스트</h2>
       <p>식약처 고시가 ‘EPA 및 DHA 함유 유지’에 붙이도록 정한 섭취 시 주의사항은 다음 세 가지입니다.</p>
       <ul>
@@ -612,7 +542,6 @@
     <span class="cp-pick-badge">조건별 추천 제품</span>
     <p class="cp-pick-intro">총오일량이 아니라 EPA+DHA 합계와 1캡슐 단가를 기준으로 조건을 나눴습니다.</p>
     <div class="cp-pick-grid"></div>
-    <p class="cp-disclosure cp-pick-disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
   <aside class="cp-ad-box" aria-label="추천 상품">
@@ -621,10 +550,6 @@
     <p class="cp-disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </aside>
 
-  <div class="post-footer">
-    <p class="disclosure">이 페이지에는 제휴 링크 및 광고가 포함될 수 있으며, 이를 통해 일정 수수료를 받을 수 있습니다. 콘텐츠의 내용과 평가는 편집 원칙에 따라 독립적으로 작성됩니다.</p>
-    <p class="disclaimer">본 콘텐츠는 일반 정보 제공 목적이며 의학적 진단·치료·처방을 대신하지 않습니다. 건강 상태와 복용 중인 의약품에 따라 필요량이 달라질 수 있으니 섭취 전 전문가와 상담하세요.</p>
-  </div>
 
   <section class="related-wrap" aria-labelledby="related-title">
     <h2 id="related-title">함께 읽으면 좋은 글</h2>
@@ -634,10 +559,10 @@
         <strong>비타민 D 함량·상한섭취량 기준표 — 1,000 IU는 몇 μg? 1알·1일 가성비 계산법</strong>
         <small>IU·μg 환산과 연령별 기준표, 영양성분표 읽는 법</small>
       </a>
-      <a class="related-card" href="../calculators/daily-cost-calc.html">
-        <span class="rc-kicker">계산기</span>
-        <strong>영양제 1알·1일당 가성비 &amp; 상한섭취량 체크 계산기</strong>
-        <small>비타민 D와 오메가3를 한 화면에서 계산하고 비교합니다</small>
+      <a class="related-card" href="../posts/child-vitamin-d-calcium-iron.html">
+        <span class="rc-kicker">어린이</span>
+        <strong>어린이 비타민 D·칼슘·철분 권장량 — 1~11세 연령별 기준표와 상한섭취량</strong>
+        <small>연령별 기준표와 라벨 읽는 법, 1일 비용 계산법</small>
       </a>
     </div>
   </section>
@@ -646,92 +571,24 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <span class="brand-mark" aria-hidden="true"><svg class="mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#0b7a5c"/><circle cx="48.5" cy="15.5" r="5.5" fill="#fde68a"/><path d="M32 53V29" fill="none" stroke="#f0fdf4" stroke-width="3" stroke-linecap="round"/><path d="M32 33.5c0-8.2 5.6-14 15.2-14.6.5 9.4-5 15.3-15.2 14.6Z" fill="#bbf7d0"/><path d="M32 44c0-7.2-4.8-12.4-13-13.2-.4 8.3 4.3 13.6 13 13.2Z" fill="#6ee7b7"/></svg></span>
+      <span class="brand-mark" aria-hidden="true"><svg class="mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#0b5a43"/><circle cx="48.5" cy="15.5" r="5.5" fill="#f3d48a"/><path d="M32 53V29" fill="none" stroke="#f0fdf4" stroke-width="3" stroke-linecap="round"/><path d="M32 33.5c0-8.2 5.6-14 15.2-14.6.5 9.4-5 15.3-15.2 14.6Z" fill="#bbf7d0"/><path d="M32 44c0-7.2-4.8-12.4-13-13.2-.4 8.3 4.3 13.6 13 13.2Z" fill="#6ee7b7"/></svg></span>
       <strong>뉴트리라이프 노트</strong>
     </div>
-    <p class="footer-desc">영양제의 함량·상한섭취량·가성비를 공식 기준과 숫자로 비교하는 온라인 헬스 매거진.</p>
+    <p class="footer-desc">영양제의 함량·상한섭취량·가성비를 공식 기준과 숫자로 비교하는 헬스·더마 에디토리얼.</p>
     <nav class="footer-nav" aria-label="사이트 안내">
       <a href="../index.html">홈</a>
-      <a href="../calculators/daily-cost-calc.html">1알 가성비 계산기</a>
       <a href="../about.html">편집 원칙</a>
       <a href="../contact.html">문의</a>
       <a href="../privacy.html">개인정보처리방침</a>
       <a href="../sitemap.xml">사이트맵</a>
     </nav>
     <p class="footer-contact">문의: <a href="mailto:effective0209@gmail.com">effective0209@gmail.com</a></p>
-    <p class="footer-disclosure">이 사이트는 쿠팡 파트너스 등 제휴 프로그램 활동의 일환으로 일정액의 수수료를 제공받을 수 있으며, Google Analytics(GA4)로 방문 통계를 수집합니다.</p>
-    <p class="footer-disclaimer">본 사이트의 콘텐츠는 일반적인 정보 제공을 목적으로 하며 의학적 진단·치료·처방을 대신하지 않습니다. 건강 상태와 복용 중인 의약품에 따라 필요량이 달라질 수 있으니 섭취 전 전문가와 상담하시기 바랍니다.</p>
+    <p class="footer-legal">이 사이트는 쿠팡 파트너스·네이버 스마트스토어 등 제휴 프로그램 활동의 일환으로 일정액의 수수료를 제공받을 수 있으며, 모든 콘텐츠는 질병의 예방·치료를 위한 의약품이 아닌 일반 정보입니다. 방문 통계는 Google Analytics(GA4)로 수집합니다.</p>
     <p class="footer-bottom">© 2026 뉴트리라이프 노트. All rights reserved.</p>
   </div>
 </footer>
 
 <script src="../assets/cp-config.js" defer></script>
 <script src="../assets/cp-widget.js" defer></script>
-<script>
-(function () {
-  "use strict";
-  var $ = function (id) { return document.getElementById(id); };
-  var fmtWon = function (n) { return Math.round(n).toLocaleString("ko-KR") + "원"; };
-  var fmtNum = function (n, d) {
-    var v = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
-    return v.toLocaleString("ko-KR", { maximumFractionDigits: d });
-  };
-  var el = {
-    price: $("om-price"), count: $("om-count"), day: $("om-day"), content: $("om-content"),
-    dayCost: $("om-out-daycost"), sub: $("om-out-sub"), unit: $("om-out-unit"),
-    month: $("om-out-month"), active: $("om-out-active"), pct: $("om-out-pct"),
-    value: $("om-out-value"), bar: $("om-bar"), status: $("om-status")
-  };
-  function num(input) { var v = parseFloat(input.value); return isFinite(v) && v > 0 ? v : 0; }
-  function calc() {
-    var price = num(el.price), count = num(el.count), day = num(el.day), content = num(el.content);
-    if (!(price > 0) || !(count > 0) || !(day > 0)) {
-      el.dayCost.textContent = "—"; el.sub.textContent = "가격·수량·하루 섭취량을 입력해 주세요.";
-      el.unit.textContent = "—"; el.month.textContent = "—"; el.active.textContent = "—";
-      el.pct.textContent = "—"; el.value.textContent = "—";
-      el.bar.style.width = "0%"; el.bar.classList.remove("is-over");
-      el.status.textContent = "값을 입력하면 바로 계산됩니다."; el.status.style.color = "var(--muted)";
-      return;
-    }
-    var unitCost = price / count, dayCost = unitCost * day;
-    var dailyMg = content * day;
-    var pct2g = dailyMg / 2000 * 100, pct224 = dailyMg / 2240 * 100;
-
-    el.unit.textContent = fmtWon(unitCost);
-    el.month.textContent = fmtWon(dayCost * 30);
-    el.dayCost.textContent = fmtWon(dayCost);
-    el.sub.textContent = "1캡슐당 " + fmtWon(unitCost) + " × 하루 " + fmtNum(day, 2) + "캡슐";
-    el.active.textContent = fmtNum(dailyMg, 0) + " mg (" + fmtNum(dailyMg / 1000, 2) + " g)";
-    el.pct.textContent = fmtNum(pct2g, 0) + "%";
-    el.value.textContent = dailyMg > 0 ? fmtWon(dayCost / (dailyMg / 1000)) : "—";
-
-    if (dailyMg === 0) {
-      el.bar.style.width = "0%"; el.bar.classList.remove("is-over");
-      el.status.textContent = "함량을 입력하면 기능성 기준과 비교합니다."; el.status.style.color = "var(--muted)";
-    } else if (dailyMg < 500) {
-      el.bar.style.width = pct2g + "%"; el.bar.classList.remove("is-over");
-      el.status.textContent = "기능성 인정 최소량(0.5 g) 미만 — 하루 " + fmtNum(dailyMg, 0) + " mg입니다. 제품 라벨의 1일 섭취량을 확인하세요.";
-      el.status.style.color = "#4b5c60";
-    } else if (dailyMg <= 2000) {
-      el.bar.style.width = pct2g + "%"; el.bar.classList.remove("is-over");
-      el.status.textContent = "기능성 기준 이내 — 하루 " + fmtNum(dailyMg, 0) + " mg(0.5~2 g 범위)입니다.";
-      el.status.style.color = "#166534";
-    } else if (dailyMg <= 2240) {
-      el.bar.style.width = pct224 + "%"; el.bar.classList.remove("is-over");
-      el.status.textContent = "혈행 기준(2 g) 초과 · 건조한 눈 기준(2.24 g) 이내 — 하루 " + fmtNum(dailyMg, 0) + " mg입니다.";
-      el.status.style.color = "#92400e";
-    } else {
-      el.bar.style.width = "100%"; el.bar.classList.add("is-over");
-      el.status.textContent = "기능성 인정 일일섭취량 상한(2.24 g) 초과 — 하루 " + fmtNum(dailyMg, 0) + " mg입니다. 제품 표시 섭취량을 다시 확인하세요.";
-      el.status.style.color = "#991b1b";
-    }
-  }
-  [el.price, el.count, el.day, el.content].forEach(function (node) {
-    node.addEventListener("input", calc);
-    node.addEventListener("change", calc);
-  });
-  calc();
-})();
-</script>
 </body>
 </html>
