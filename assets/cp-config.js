@@ -29,11 +29,11 @@
  * - picks          : 글 슬러그별 추천 카드 1~3개.
  *   각 카드 = { badge, name, spec, note, url }
  *   - 글 HTML 의 <section class="cp-pick-cards" data-cp-picks="글-슬러그"> 와 연결됩니다.
- *   - url 이 비어 있거나 https://link.coupang.com/... (또는 승인된 쿠팡 https 링크)가
+ *   - url 이 비어 있거나 승인된 쿠팡 파트너스 링크(https, link.coupang.com 또는 coupang.com 호스트)가
  *     아니면 그 카드는 그리지 않습니다. 보이는 카드가 하나도 없으면 .cp-pick-cards
  *     영역 전체를 hidden 으로 두어 죽은 링크·빈 상자가 생기지 않습니다.
  *   - 실제 상품 링크가 승인되면 아래 해당 카드의 url 한 곳만 채우면 바로 노출됩니다.
- *     예) { badge: "가성비형", name: "...", spec: "...", note: "...", url: "https://link.coupang.com/a/XXXX" }
+ *     예) { badge: "가성비형", name: "...", spec: "...", note: "...", url: "승인된 쿠팡 링크" }
  */
 window.NUTRI_CP_CONFIG = {
   enabled: true,
