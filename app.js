@@ -18,6 +18,10 @@
   var tagButtons = Array.prototype.slice.call(document.querySelectorAll("[data-tag-filter]"));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-channel-link]"));
   var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-post]"));
+  var cardLinks = cards.map(function (card) {
+    var link = card.querySelector("a.post-card-link[href], a[href]");
+    return link ? { link: link, href: link.getAttribute("href") } : null;
+  }).filter(Boolean);
   var countEl = document.querySelector("[data-result-count]");
   var emptyEl = document.querySelector("[data-empty]");
   var summaryEl = document.querySelector("[data-filter-summary]");
@@ -46,7 +50,30 @@
     }
   }
 
+  // 글 카드 링크 href 자체에 활성 채널을 붙여 새 탭·우클릭·중간 클릭에도 반영되게 합니다.
+  function linkWithChannel(href, channel) {
+    try {
+      var url = new URL(href, window.location.href);
+      if (channel && channel !== "all") {
+        url.searchParams.set("channel", channel);
+      } else {
+        url.searchParams.delete("channel");
+      }
+      return url.pathname + url.search + url.hash;
+    } catch (err) {
+      return href;
+    }
+  }
+
+  function syncCardLinks() {
+    cardLinks.forEach(function (item) {
+      item.link.setAttribute("href", linkWithChannel(item.href, state.channel));
+    });
+  }
+
   function apply() {
+    syncCardLinks();
+
     var visible = 0;
 
     cards.forEach(function (card) {
