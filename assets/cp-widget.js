@@ -1,42 +1,242 @@
 /*
  * assets/cp-config.js 의 NUTRI_CP_CONFIG 값을 읽어
- * 페이지 안의 .cp-widget-wrap 영역에 쿠팡 파트너스 위젯을 붙입니다.
- * 페이지마다 이 파일과 cp-config.js를 한 번씩 불러오면 됩니다.
+ * 페이지 안의 .cp-widget-wrap 영역에 쿠팡 파트너스 다이나믹 배너를 붙입니다.
+ *
+ * 위젯마다 채널을 판단해 subId / tsource 를 자동으로 정합니다.
+ *   1) 배너 요소(또는 그 상위, <body>·<html> 포함)의 data-cp-channel / data-channel
+ *   2) URL 경로의 채널 세그먼트 (예: /men/, /women/, /kids/, /senior/, /pregnancy/)
+ *   3) URL 쿼리 ?channel=...
+ *   4) 해당 없음 → 기본값 "" (허브·공통 페이지)
+ *
+ * 검수·디버그용 API: window.NutriCpWidget
+ *   - resolve(options?)   현재 페이지(또는 넘긴 element/pathname/search)의 채널 해석 결과
+ *   - getConfig(channel)  채널 키·별칭 → { channel, subId, tsource }
+ *   - getParams(options?) PartnersCoupang.G 에 넘기는 최종 파라미터
+ *   - mounts              실제로 배너를 붙인 기록 [{ channel, subId, tsource, source, params, ... }]
  */
 (function () {
   "use strict";
+
   var cfg = window.NUTRI_CP_CONFIG;
-  if (!cfg || cfg.enabled === false) return;
+  if (!cfg) return;
 
-  var container = cfg.container || ".cp-widget-wrap";
-  if (!document.querySelector(container)) return;
+  var containerSelector = cfg.container || ".cp-widget-wrap";
+  var DEFAULT_WORDS = { all: true, hub: true, default: true, common: true, none: true };
 
-  function mount() {
-    if (!window.PartnersCoupang || typeof window.PartnersCoupang.G !== "function") return;
+  function normalize(value) {
+    return String(value == null ? "" : value).replace(/^\s+|\s+$/g, "").toLowerCase();
+  }
+
+  function safeDecode(value) {
     try {
-      new window.PartnersCoupang.G({
-        id: cfg.bannerId,
-        template: cfg.template || "carousel",
-        trackingCode: cfg.trackingCode,
-        width: cfg.width || "100%",
-        height: String(cfg.height || "140"),
-        tsource: cfg.tsource || "",
-        container: container
-      });
+      return decodeURIComponent(value);
     } catch (err) {
-      /* 위젯을 표시하지 못해도 본문과 계산기는 그대로 동작합니다. */
+      return value;
     }
   }
 
+  /* ---------- 채널 매핑 ---------- */
+
+  var aliasMap = {};
+  (function buildAliasMap() {
+    var channels = cfg.channels || {};
+    Object.keys(channels).forEach(function (key) {
+      aliasMap[normalize(key)] = key;
+      var ch = channels[key] || {};
+      (ch.aliases || []).forEach(function (alias) {
+        var name = normalize(alias);
+        if (name) aliasMap[name] = key;
+      });
+    });
+  })();
+
+  // 채널 키·별칭 → 표준 채널 키. 비어 있거나 all/hub 등이면 ""
+  function canonicalChannel(value) {
+    var v = normalize(value).replace(/^\/+|\/+$/g, "");
+    if (!v || DEFAULT_WORDS[v]) return "";
+    return aliasMap[v] || "";
+  }
+
+  function defaultInfo(source) {
+    return { channel: "", subId: cfg.subId || "", tsource: cfg.tsource || "", source: source || "default" };
+  }
+
+  function channelInfo(key, source) {
+    var ch = key && cfg.channels ? cfg.channels[key] : null;
+    if (!ch) return defaultInfo(source);
+    return {
+      channel: key,
+      subId: ch.subId != null ? ch.subId : (cfg.subId || ""),
+      tsource: ch.tsource != null ? ch.tsource : (cfg.tsource || ""),
+      source: source || "lookup"
+    };
+  }
+
+  // 값 하나가 채널 하나를 가리킬 때만 채택 (공백으로 여러 채널이 적혀 있으면 무시)
+  function singleChannel(value) {
+    var v = normalize(value);
+    if (!v) return "";
+    if (v.split(/\s+/).length !== 1) return "";
+    return canonicalChannel(v);
+  }
+
+  /* ---------- 1) 요소 속성 ---------- */
+
+  function channelFromAttributes(el) {
+    var node = el || document.body || document.documentElement;
+    while (node && node.nodeType === 1) {
+      var raw = node.getAttribute("data-cp-channel");
+      if (raw == null || raw === "") raw = node.getAttribute("data-channel");
+      var key = singleChannel(raw);
+      if (key) return key;
+      if (node === document.documentElement) break;
+      var parent = node.parentElement || node.parentNode;
+      if (!parent || parent === node) break;
+      node = parent;
+    }
+    return "";
+  }
+
+  /* ---------- 2) URL 경로 ---------- */
+
+  function channelFromPath(pathname) {
+    if (!pathname) return "";
+    var segments = String(pathname).split("/");
+    for (var i = 0; i < segments.length; i++) {
+      var raw = segments[i];
+      if (!raw) continue;
+      var seg = normalize(safeDecode(raw));
+      var key = canonicalChannel(seg);
+      if (key) return key;
+      var stem = seg.replace(/\.(?:html?|php|aspx?)$/i, "");
+      if (stem !== seg) {
+        key = canonicalChannel(stem);
+        if (key) return key;
+      }
+    }
+    return "";
+  }
+
+  /* ---------- 3) URL 쿼리 ---------- */
+
+  function channelFromQuery(search) {
+    if (!search) return "";
+    var qs = String(search).replace(/^\?/, "");
+    var pairs = qs.split("&");
+    for (var i = 0; i < pairs.length; i++) {
+      var pair = pairs[i];
+      if (!pair) continue;
+      var eq = pair.indexOf("=");
+      var rawName = eq < 0 ? pair : pair.slice(0, eq);
+      var name = normalize(safeDecode(rawName.replace(/\+/g, " ")));
+      if (name !== "channel" && name !== "cp-channel" && name !== "cp_channel") continue;
+      var rawValue = eq < 0 ? "" : pair.slice(eq + 1);
+      var key = canonicalChannel(safeDecode(rawValue.replace(/\+/g, " ")));
+      if (key) return key;
+    }
+    return "";
+  }
+
+  /* ---------- 종합 해석 ---------- */
+
+  function resolve(options) {
+    options = options || {};
+    var el = options.element;
+    if (el === undefined) {
+      el = document.querySelector(containerSelector);
+    }
+    var attrKey = channelFromAttributes(el || null);
+    if (attrKey) return channelInfo(attrKey, "attribute");
+
+    var pathname = options.pathname != null ? options.pathname : window.location.pathname;
+    var pathKey = channelFromPath(pathname);
+    if (pathKey) return channelInfo(pathKey, "path");
+
+    var search = options.search != null ? options.search : window.location.search;
+    var queryKey = channelFromQuery(search);
+    if (queryKey) return channelInfo(queryKey, "query");
+
+    return defaultInfo("default");
+  }
+
+  function buildParams(info, target) {
+    return {
+      id: cfg.bannerId,
+      template: cfg.template || "carousel",
+      trackingCode: cfg.trackingCode,
+      subId: info.subId || "",
+      width: cfg.width || "100%",
+      height: String(cfg.height == null ? "140" : cfg.height),
+      tsource: info.tsource || "",
+      container: target || containerSelector
+    };
+  }
+
+  /* ---------- 마운트 ---------- */
+
+  var mounts = [];
+
+  function mountAll() {
+    var nodes = document.querySelectorAll(containerSelector);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.getAttribute("data-cp-mounted") === "true") continue;
+      var info = resolve({ element: el });
+      var params = buildParams(info, el);
+      var record = {
+        channel: info.channel,
+        subId: params.subId,
+        tsource: params.tsource,
+        source: info.source,
+        params: params,
+        mounted: false,
+        error: ""
+      };
+      mounts.push(record);
+      try {
+        if (!window.PartnersCoupang || typeof window.PartnersCoupang.G !== "function") {
+          throw new Error("PartnersCoupang.G is not available");
+        }
+        new window.PartnersCoupang.G(params);
+        record.mounted = true;
+        el.setAttribute("data-cp-mounted", "true");
+      } catch (err) {
+        /* 위젯을 표시하지 못해도 본문과 계산기는 그대로 동작합니다. */
+        record.error = String((err && err.message) || err);
+      }
+    }
+  }
+
+  window.NutriCpWidget = {
+    version: "1.1.0",
+    config: cfg,
+    channels: cfg.channels || {},
+    canonicalChannel: canonicalChannel,
+    resolve: resolve,
+    getConfig: function (channel) {
+      var key = canonicalChannel(channel);
+      return channelInfo(key, key ? "lookup" : "default");
+    },
+    getParams: function (options) {
+      return buildParams(resolve(options), null);
+    },
+    mounts: mounts
+  };
+
+  if (cfg.enabled === false) return;
+
+  var containers = document.querySelectorAll(containerSelector);
+  if (!containers.length) return;
+
   if (window.PartnersCoupang && typeof window.PartnersCoupang.G === "function") {
-    mount();
+    mountAll();
     return;
   }
 
   var script = document.createElement("script");
   script.src = cfg.scriptUrl || "https://ads-partners.coupang.com/g.js";
   script.async = true;
-  script.onload = mount;
+  script.onload = mountAll;
   script.onerror = function () {};
   document.head.appendChild(script);
 })();
