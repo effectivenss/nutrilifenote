@@ -207,12 +207,135 @@
     }
   }
 
+  /* ---------- 조건별 추천 제품 카드 (.cp-pick-cards) ---------- */
+
+  var renderedPicks = [];
+  var MAX_PICK_CARDS = 3;
+
+  function cleanText(value) {
+    return String(value == null ? "" : value).replace(/^\s+|\s+$/g, "");
+  }
+
+  // 승인된 쿠팡 링크만 허용: https 이고 호스트가 link.coupang.com 또는 *.coupang.com
+  function validPickUrl(raw) {
+    var value = cleanText(raw);
+    if (!value || /\s/.test(value)) return "";
+    var parsed;
+    try {
+      parsed = new URL(value);
+    } catch (err) {
+      return "";
+    }
+    if (parsed.protocol !== "https:") return "";
+    var host = String(parsed.hostname || "").toLowerCase();
+    if (host !== "link.coupang.com" && host !== "coupang.com" && !/(^|\.)coupang\.com$/.test(host)) return "";
+    return parsed.href;
+  }
+
+  function normalizePick(pick) {
+    if (!pick || typeof pick !== "object") return null;
+    var url = validPickUrl(pick.url);
+    if (!url) return null;
+    var badge = cleanText(pick.badge);
+    var name = cleanText(pick.name);
+    if (!badge && !name) return null;
+    return {
+      badge: badge,
+      name: name || badge,
+      spec: cleanText(pick.spec),
+      note: cleanText(pick.note),
+      url: url
+    };
+  }
+
+  function buildPickCard(pick) {
+    var link = document.createElement("a");
+    link.className = "cp-pick-card";
+    link.href = pick.url;
+    link.target = "_blank";
+    link.rel = "sponsored nofollow noopener";
+
+    var tag = document.createElement("span");
+    tag.className = "cp-pick-tag";
+    tag.textContent = pick.badge || "추천";
+    link.appendChild(tag);
+
+    var name = document.createElement("strong");
+    name.className = "cp-pick-name";
+    name.textContent = pick.name;
+    link.appendChild(name);
+
+    if (pick.spec) {
+      var spec = document.createElement("span");
+      spec.className = "cp-pick-spec";
+      spec.textContent = pick.spec;
+      link.appendChild(spec);
+    }
+
+    if (pick.note) {
+      var note = document.createElement("span");
+      note.className = "cp-pick-note";
+      note.textContent = pick.note;
+      link.appendChild(note);
+    }
+
+    var cta = document.createElement("span");
+    cta.className = "cp-pick-cta";
+    cta.textContent = "쿠팡에서 보기 →";
+    link.appendChild(cta);
+
+    return link;
+  }
+
+  function renderPicks() {
+    renderedPicks = [];
+    var selector = cfg.picksContainer || ".cp-pick-cards";
+    var sections = document.querySelectorAll(selector);
+    for (var i = 0; i < sections.length; i++) {
+      var section = sections[i];
+      var slug = cleanText(section.getAttribute("data-cp-picks"));
+      var list = cfg.picks && slug && Array.isArray(cfg.picks[slug]) ? cfg.picks[slug] : [];
+      var cards = [];
+      for (var j = 0; j < list.length && cards.length < MAX_PICK_CARDS; j++) {
+        var card = normalizePick(list[j]);
+        if (card) cards.push(card);
+      }
+
+      var grid = section.querySelector(".cp-pick-grid");
+      if (!grid) {
+        grid = document.createElement("div");
+        grid.className = "cp-pick-grid";
+        var disclosure = section.querySelector(".cp-disclosure");
+        section.insertBefore(grid, disclosure || null);
+      }
+      grid.textContent = "";
+      for (var k = 0; k < cards.length; k++) {
+        grid.appendChild(buildPickCard(cards[k]));
+      }
+
+      if (cards.length) {
+        section.hidden = false;
+        section.removeAttribute("hidden");
+      } else {
+        section.hidden = true;
+      }
+      section.setAttribute("data-cp-pick-count", String(cards.length));
+      renderedPicks.push({ slug: slug, count: cards.length, items: cards });
+    }
+    return renderedPicks;
+  }
+
   window.NutriCpWidget = {
-    version: "1.1.0",
+    version: "1.2.0",
     config: cfg,
     channels: cfg.channels || {},
     canonicalChannel: canonicalChannel,
     resolve: resolve,
+    isValidPickUrl: validPickUrl,
+    renderPicks: renderPicks,
+    get renderedPicks() {
+      return renderedPicks;
+    },
     getConfig: function (channel) {
       var key = canonicalChannel(channel);
       return channelInfo(key, key ? "lookup" : "default");
@@ -224,6 +347,8 @@
   };
 
   if (cfg.enabled === false) return;
+
+  renderPicks();
 
   var containers = document.querySelectorAll(containerSelector);
   if (!containers.length) return;
