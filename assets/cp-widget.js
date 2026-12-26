@@ -11,6 +11,8 @@
  * 추천 카드(.cp-pick-cards)는 검증된 https 링크만 그립니다.
  *   link.coupang.com / *.coupang.com / smartstore.naver.com 만 허용하고,
  *   http:·javascript:·그 밖의 도메인은 거부합니다.
+ *   HTML의 .cp-pick-grid 안에 정적 카드(.cp-pick-card)를 미리 써 두면,
+ *   설정 누락·스크립트 캐시 불일치·JS 차단 시에도 그 카드를 지우지 않고 그대로 노출합니다.
  *
  * 검수·디버그용 API: window.NutriCpWidget
  *   - resolve(options?)   현재 페이지(또는 넘긴 element/pathname/search)의 채널 해석 결과
@@ -346,17 +348,30 @@
         var disclosure = section.querySelector(".cp-disclosure");
         section.insertBefore(grid, disclosure || null);
       }
+
+      if (!cards.length) {
+        /* 설정에 카드가 없거나 스크립트가 예전 캐시여도, HTML에 미리 넣어 둔 정적 카드가 있으면 지우지 않고 그대로 노출합니다. */
+        var staticCards = grid.querySelectorAll(".cp-pick-card");
+        if (staticCards.length) {
+          section.hidden = false;
+          section.removeAttribute("hidden");
+          section.setAttribute("data-cp-pick-count", String(staticCards.length));
+          renderedPicks.push({ slug: slug, count: staticCards.length, items: [], static: true });
+          continue;
+        }
+        grid.textContent = "";
+        section.hidden = true;
+        section.setAttribute("data-cp-pick-count", "0");
+        renderedPicks.push({ slug: slug, count: 0, items: [] });
+        continue;
+      }
+
       grid.textContent = "";
       for (var k = 0; k < cards.length; k++) {
         grid.appendChild(buildPickCard(cards[k]));
       }
-
-      if (cards.length) {
-        section.hidden = false;
-        section.removeAttribute("hidden");
-      } else {
-        section.hidden = true;
-      }
+      section.hidden = false;
+      section.removeAttribute("hidden");
       section.setAttribute("data-cp-pick-count", String(cards.length));
       renderedPicks.push({ slug: slug, count: cards.length, items: cards });
     }
@@ -364,7 +379,7 @@
   }
 
   window.NutriCpWidget = {
-    version: "1.3.0",
+    version: "1.4.0",
     config: cfg,
     channels: cfg.channels || {},
     canonicalChannel: canonicalChannel,
