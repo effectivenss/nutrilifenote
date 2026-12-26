@@ -181,14 +181,88 @@
   /* ---------- 마운트 ---------- */
 
   var mounts = [];
+  var MOUNT_TIMEOUT_MS = 9000;
+  var SCRIPT_TIMEOUT_MS = 15000;
+  var PENDING_TEXT = "추천 상품을 불러오는 중입니다…";
+
+  function adBoxOf(el) {
+    return el && el.closest ? el.closest(".cp-ad-box") : null;
+  }
+
+  function ensureStatus(el) {
+    var status = el.querySelector(".cp-widget-status");
+    if (!status) {
+      status = document.createElement("div");
+      status.className = "cp-widget-status";
+      status.setAttribute("role", "status");
+      status.textContent = PENDING_TEXT;
+      el.appendChild(status);
+    }
+    return status;
+  }
+
+  function hideBox(el, reason) {
+    el.setAttribute("data-cp-state", "hidden");
+    if (reason) el.setAttribute("data-cp-reason", reason);
+    var box = adBoxOf(el);
+    if (box) box.hidden = true;
+  }
+
+  function watchContainer(el, timeoutMs) {
+    if (el.getAttribute("data-cp-watch") === "true") return;
+    el.setAttribute("data-cp-watch", "true");
+    ensureStatus(el);
+    var done = false;
+    var observer = null;
+    var timer = null;
+
+    function ready() {
+      if (done) return;
+      done = true;
+      if (observer) observer.disconnect();
+      if (timer) clearTimeout(timer);
+      el.setAttribute("data-cp-state", "ready");
+      el.removeAttribute("data-cp-reason");
+      var status = el.querySelector(".cp-widget-status");
+      if (status && status.parentNode) status.parentNode.removeChild(status);
+      var box = adBoxOf(el);
+      if (box) box.hidden = false;
+    }
+
+    function check() {
+      if (el.querySelector("iframe")) ready();
+    }
+
+    if (window.MutationObserver) {
+      observer = new MutationObserver(check);
+      observer.observe(el, { childList: true, subtree: true });
+    }
+    check();
+    if (!done) {
+      timer = setTimeout(function () {
+        if (observer) observer.disconnect();
+        if (!done && !el.querySelector("iframe")) hideBox(el, "no-iframe");
+      }, timeoutMs);
+    }
+  }
+
+  function failAll(reason) {
+    var nodes = document.querySelectorAll(containerSelector);
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].querySelector("iframe")) hideBox(nodes[i], reason);
+    }
+  }
 
   function mountAll() {
     var nodes = document.querySelectorAll(containerSelector);
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.getAttribute("data-cp-mounted") === "true") continue;
+      watchContainer(el, MOUNT_TIMEOUT_MS);
       var info = resolve({ element: el });
-      var params = buildParams(info, el);
+      var targetId = el.id || ("cp-widget-" + (i + 1));
+      el.id = targetId;
+      var params = buildParams(info, "#" + targetId);
       var record = {
         channel: info.channel,
         subId: params.subId,
@@ -209,6 +283,7 @@
       } catch (err) {
         /* 위젯을 표시하지 못해도 본문과 추천 카드는 그대로 동작합니다. */
         record.error = String((err && err.message) || err);
+        hideBox(el, "mount-error");
       }
     }
   }
@@ -382,7 +457,7 @@
   }
 
   window.NutriCpWidget = {
-    version: "1.4.0",
+    version: "1.5.0",
     config: cfg,
     channels: cfg.channels || {},
     canonicalChannel: canonicalChannel,
@@ -415,10 +490,18 @@
     return;
   }
 
+  /* 스크립트를 불러오는 동안에도 빈 상자가 보이지 않도록 로딩 문구를 먼저 넣습니다. */
+  for (var c = 0; c < containers.length; c++) ensureStatus(containers[c]);
+
   var script = document.createElement("script");
   script.src = cfg.scriptUrl || "https://ads-partners.coupang.com/g.js";
   script.async = true;
-  script.onload = mountAll;
-  script.onerror = function () {};
+  script.onload = function () { mountAll(); };
+  script.onerror = function () { failAll("script-error"); };
+  var scriptTimer = setTimeout(function () {
+    if (!window.PartnersCoupang || typeof window.PartnersCoupang.G !== "function") failAll("script-timeout");
+  }, SCRIPT_TIMEOUT_MS);
+  script.addEventListener("load", function () { clearTimeout(scriptTimer); });
+  script.addEventListener("error", function () { clearTimeout(scriptTimer); });
   document.head.appendChild(script);
 })();

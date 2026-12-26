@@ -1045,8 +1045,22 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   font-weight: 800;
   letter-spacing: .06em;
 }
-.cp-widget-wrap { min-height: 140px; }
+.cp-widget-wrap { position: relative; min-height: 140px; }
 .cp-widget-wrap ins, .cp-widget-wrap iframe { max-width: 100%; }
+.cp-widget-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(7, 90, 66, .04);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+.cp-widget-wrap[data-cp-state="ready"] .cp-widget-status { display: none; }
 .cp-disclosure {
   margin: 8px 0 0;
   font-size: 12px;
