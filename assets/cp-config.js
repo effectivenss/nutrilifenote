@@ -51,6 +51,34 @@ window.NUTRI_CP_CONFIG = {
   picksContainer: ".cp-pick-cards",
   scriptUrl: "https://ads-partners.coupang.com/g.js",
   picks: {
+    "men-sleep-stress-testosterone-guide": [
+      {
+        badge: "임신준비 남성 전용 건기식",
+        name: "테라랩 제노스퍼",
+        spec: "정 · 1일 2회, 1회 2정 · 1,000 mg × 120정",
+        points: [
+          "코엔자임Q10 100 mg — 정자 운동성 연구의 핵심 성분",
+          "아연 25.5 mg(기준치 300%) · L-아르지닌",
+          "Quatrefolic® 활성엽산 400 μg DFE(식이엽산당량) · 비타민D 10 μg (각 100%)",
+          "비타민C 200% · 비타민B6 2,000% · 셀레늄 120% · B12 100%"
+        ],
+        note: "코엔자임Q10·아연·아르기닌에 활성엽산·비타민D·항산화까지 담은 8종 복합 기능성",
+        url: "https://smartstore.naver.com/theralab"
+      },
+      {
+        badge: "예비 엄마 · 임신준비",
+        name: "테라랩 피엠시톨",
+        spec: "분말 · 1일 2회, 1회 1포 · 2.4 g × 30포(1세트)",
+        points: [
+          "Quatrefolic® 활성엽산 400 μg DFE(식이엽산당량) — 기준치 100%",
+          "미오이노시톨 4,000 mg · 비타민D 10 μg · 아연 8.5 mg",
+          "비타민C 100 mg · 비타민B군 4종까지 10종 기능성",
+          "패키지에 '임신을 준비하는 여성을 위한 건강기능식품' 표기"
+        ],
+        note: "예비 아빠가 제노스퍼를 챙길 때 예비 엄마가 함께 챙기는 활성엽산·이노시톨 설계",
+        url: "https://smartstore.naver.com/theralab"
+      }
+    ],
     "vitamin-d-ul-guide": [
       {
         badge: "임신준비 여성 전용 건기식",
