@@ -1664,3 +1664,15 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
 @media (prefers-reduced-motion: reduce) {
   .back-to-top { transition: none; transform: none; }
 }
+
+/* ===== 상단 대가성 공개 문구 (제목·바이라인 아래 1줄) ===== */
+.post-header .post-disclosure {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #3c5a50;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
