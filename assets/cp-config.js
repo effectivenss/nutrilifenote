@@ -358,6 +358,34 @@ window.NUTRI_CP_CONFIG = {
         note: "석류추출물(제2015-28호)과 6년근 홍삼을 한 포에 담은 갱년기 여성용 복합 기능성 — 지표성분 엘라그산(Ellagic acid) 1.14 mg",
         url: "https://vitalizm.kr/shop_view/?idx=4"
       }
+    ],
+    "brittle-nails-care-guide": [
+      {
+        badge: "손발톱 케어 · 앰플",
+        name: "솔티좀 큐어유 셀라팜 앰플",
+        spec: "액상 · 20 mL · 브러시캡 + 네일파일 포함",
+        points: [
+          "대나무목초액·페퍼민트오일 — 손발톱 케어용 설계",
+          "판테놀·글리세린·소듐하이알루로네이트·하이드롤라이즈드케라틴",
+          "브러시로 손톱·발톱 전체에 고루 바르기",
+          "씻고 완전히 말린 뒤 손발톱과 뿌리 쪽에 부드럽게 마사지"
+        ],
+        note: "손발톱용 20 mL 앰플 — 브러시 하나로 손톱·발톱 전체에 바르고 뿌리 쪽을 마사지하는 구성(네일파일 포함)",
+        url: "https://smartstore.naver.com/sortizom/products/10140081049"
+      },
+      {
+        badge: "5종 풀케어 세트",
+        name: "솔티좀 5종 풀케어 솔루션 세트",
+        spec: "셀라팜 앰플 20 mL + 올인원 스프레이 120 mL + Callus Softner 120 mL + 풋파일 1개 + 카밀렌 60 풋밤 플러스 30 mL",
+        points: [
+          "손톱·발톱 케어 — 셀라팜 앰플 20 mL(브러시캡·네일파일 포함)",
+          "넓은 발 피부 — 푸디피아 올인원 스프레이 120 mL",
+          "Callus Softner — 히비스커스꽃 추출물 10,000 ppm · 병풀 전면 표기",
+          "카밀렌 60 풋밤 플러스 — 독일 살롱 처방 · 알레르기 주의성분 Free · 데일리 우레아 3% 밸런스"
+        ],
+        note: "손톱·발톱 앰플과 스프레이·연화제·풋파일·풋밤을 한 세트에 담은 5종 구성",
+        url: "https://smartstore.naver.com/sortizom/products/13949381693"
+      }
     ]
   },
   channels: {
