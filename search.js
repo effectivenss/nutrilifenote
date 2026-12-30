@@ -26,6 +26,11 @@
   var loadError = false;
   var pendingQuery = "";
   var state = "closed"; /* idle | results | empty | closed */
+  /* 허브(/) 전용: data-search-collapse-idle="true"면 빈 검색어 idle 상태를 접어 두고
+     검색창 클릭/포커스 시에만 추천 검색어 8칩을 편다. 다른 페이지는 기존 그대로 idle 열림 */
+  var collapseIdle = root.getAttribute("data-search-collapse-idle") === "true";
+  var idleOpen = !collapseIdle;
+  var skipFocusOpen = false;
 
   function norm(s) {
     return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim();
@@ -183,10 +188,13 @@
 
   function setState(next) {
     state = next;
+    var collapsed = next === "closed" || (next === "idle" && !idleOpen);
     root.setAttribute("data-search-state", next);
     panel.setAttribute("data-search-state", next);
-    panel.hidden = next === "closed";
-    input.setAttribute("aria-expanded", next === "results" || next === "empty" ? "true" : "false");
+    root.setAttribute("data-search-collapsed", collapsed ? "true" : "false");
+    panel.setAttribute("data-search-collapsed", collapsed ? "true" : "false");
+    panel.hidden = collapsed;
+    input.setAttribute("aria-expanded", collapsed ? "false" : "true");
   }
 
   function renderIdle() {
@@ -256,7 +264,12 @@
   input.addEventListener("input", function () {
     clearBtn.hidden = input.value.length === 0;
     var v = input.value.trim();
-    if (!v) { syncUrl(""); renderIdle(); return; }
+    if (!v) {
+      syncUrl("");
+      if (collapseIdle) idleOpen = false;
+      renderIdle();
+      return;
+    }
     execute(v, true);
   });
 
@@ -264,8 +277,17 @@
     input.value = "";
     clearBtn.hidden = true;
     syncUrl("");
-    renderIdle();
-    input.focus();
+    if (collapseIdle) {
+      /* 허브: X 초기화 후에는 다시 idle 접힘 상태로 돌아간다 */
+      idleOpen = false;
+      renderIdle();
+      skipFocusOpen = true;
+      input.focus();
+      window.setTimeout(function () { skipFocusOpen = false; }, 0);
+    } else {
+      renderIdle();
+      input.focus();
+    }
   });
 
   input.addEventListener("keydown", function (e) {
@@ -274,22 +296,54 @@
       input.value = "";
       clearBtn.hidden = true;
       syncUrl("");
-      renderIdle();
-      setState("closed");
+      if (collapseIdle) {
+        /* 허브: ESC는 초기화 + 닫기 → idle 접힘 상태로 복귀 */
+        idleOpen = false;
+        renderIdle();
+      } else {
+        renderIdle();
+        setState("closed");
+      }
       input.blur();
     }
   });
 
   input.addEventListener("focus", function () {
-    if (state === "closed") renderIdle();
+    if (skipFocusOpen) return;
+    if (state === "closed") {
+      idleOpen = true;
+      renderIdle();
+    } else if (collapseIdle && state === "idle" && !idleOpen) {
+      idleOpen = true;
+      renderIdle();
+    }
   });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var v = input.value.trim();
-    if (!v) { renderIdle(); input.focus(); return; }
+    if (!v) { idleOpen = true; renderIdle(); input.focus(); return; }
     execute(v, true);
   });
+
+  if (collapseIdle) {
+    /* 허브: 검색창을 클릭하면(포커스와 같은 동작) 추천 검색어 8칩을 편다 */
+    form.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest("[data-search-clear]")) return;
+      if (state === "idle" && !idleOpen) {
+        idleOpen = true;
+        renderIdle();
+      }
+    });
+    /* 검색창 바깥을 클릭하면 접힌 idle 상태로 돌아간다 (결과 화면은 그대로 유지) */
+    document.addEventListener("click", function (e) {
+      if (state !== "idle" || !idleOpen) return;
+      if (root.contains(e.target)) return;
+      idleOpen = false;
+      renderIdle();
+    });
+  }
 
   var rootPath = root.getAttribute("data-search-root") || "./";
   var indexUrl = rootPath + "search-index.json";
