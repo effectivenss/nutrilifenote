@@ -94,7 +94,8 @@
     setPressed(tagButtons, "data-tag-filter", state.tag);
 
     navLinks.forEach(function (link) {
-      var on = state.channel !== "all" && link.getAttribute("data-channel-link") === state.channel;
+      var linkChannel = link.getAttribute("data-channel-link");
+      var on = linkChannel === "all" ? state.channel === "all" : (state.channel !== "all" && linkChannel === state.channel);
       link.classList.toggle("is-active", on);
       if (on) {
         link.setAttribute("aria-current", "true");

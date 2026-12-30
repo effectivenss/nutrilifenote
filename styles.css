@@ -194,7 +194,7 @@ h1, h2, h3, h4 {
 }
 .channel-nav-inner {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 2px;
   padding: 0;
 }
@@ -270,22 +270,35 @@ h1, h2, h3, h4 {
   line-height: 1.78;
   color: #3b5048;
 }
+/* 안내 문구 목록 — 버튼/알약(chip)이 아닌 평문 불릿 리스트 */
 .hero-points {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 20px;
   list-style: none;
   padding: 0;
-  margin: 24px 0 0;
+  margin: 22px 0 0;
 }
 .hero-points li {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--brand-700);
-  background: #fff;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  padding: 6px 13px;
+  position: relative;
+  padding: 0 0 0 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #3b5048;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.hero-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-600);
 }
 
 .hero-panel {
@@ -592,6 +605,20 @@ h1, h2, h3, h4 {
 }
 .pill.pill-tag { background: #f7f0dd; color: #7d5a12; }
 .pill.pill-channel { background: #e9f1f9; color: #234c73; }
+/* 글 헤더의 채널·태그 라벨은 클릭 요소가 아니므로 알약(chip) 모양 대신 평문 메타로 표시 */
+.post-header .pill-row { gap: 2px 6px; }
+.post-header .pill {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--muted);
+  white-space: normal;
+}
+.post-header .pill.pill-channel { color: var(--brand-700); }
+.post-header .pill:not(:last-child)::after { content: "·"; margin-left: 6px; color: var(--border-strong); font-weight: 800; }
 .post-card h3 {
   font-family: var(--serif);
   font-size: 20px;
@@ -1033,17 +1060,27 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   border: 1px solid var(--border);
   border-radius: 16px;
 }
+/* 영역 라벨 — 클릭 요소가 아니므로 알약(chip) 대신 평문 캡션 */
 .cp-ad-badge {
-  position: absolute;
-  top: -12px;
-  left: 18px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--brand-700);
-  color: #fff;
+  display: block;
+  width: fit-content;
+  margin: 0 0 6px 2px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--brand-700);
   font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
+}
+.cp-ad-badge::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: var(--brand-700);
 }
 .cp-widget-wrap { position: relative; min-height: 140px; }
 .cp-widget-wrap ins, .cp-widget-wrap iframe { max-width: 100%; }
@@ -1074,24 +1111,33 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   position: relative;
   max-width: var(--measure);
   margin: 44px auto 0;
-  padding: 36px 22px 22px;
+  padding: 22px 22px 22px;
   background: linear-gradient(180deg, #f1faf5 0%, var(--paper) 58%, #fbfdfc 100%);
   border: 1px solid var(--border-strong);
   border-radius: 22px;
   box-shadow: 0 1px 2px rgba(4, 41, 30, .03), 0 18px 40px rgba(4, 41, 30, .06);
 }
+/* 영역 라벨 — 클릭 요소가 아니므로 알약(chip) 대신 평문 캡션 */
 .cp-pick-badge {
-  position: absolute;
-  top: -14px;
-  left: 22px;
-  padding: 6px 15px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #083e2e 0%, #0f7a5a 100%);
-  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px 8px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--brand-700);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .06em;
-  box-shadow: 0 6px 14px rgba(8, 62, 46, .22);
+  letter-spacing: .04em;
+  box-shadow: none;
+}
+.cp-pick-badge::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 2px;
+  background: var(--brand-700);
 }
 .cp-pick-intro {
   margin: 0 2px 18px;
@@ -1256,12 +1302,12 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
 .step-summary .step-no {
   display: inline-block;
   margin-bottom: 5px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  border: 1px solid var(--border-strong);
-  color: var(--accent-ink);
-  font-size: 11px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  color: var(--brand-700);
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: .06em;
   font-variant-numeric: tabular-nums;
@@ -1337,6 +1383,23 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
 /* ---------- Info pages (about / contact / privacy) ---------- */
 .page-wrap { max-width: 860px; margin: 0 auto; padding: 40px 0 14px; }
 .page-header { margin-bottom: 24px; }
+/* 정보 페이지 머리 라벨 — 클릭 요소가 아니므로 알약(chip) 대신 평문 에이브로우 */
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--brand-700);
+  margin-bottom: 10px;
+}
+.page-eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 2px;
+  background: var(--brand-700);
+}
 .page-header h1 {
   font-family: var(--serif);
   font-size: clamp(28px, 4.2vw, 40px);
@@ -1455,11 +1518,11 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
 .check-no {
   display: inline-block;
   margin-bottom: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  border: 1px solid var(--border-strong);
-  color: var(--accent-ink);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  color: var(--brand-700);
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: .06em;
@@ -1519,7 +1582,8 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   .hero { padding: 34px 0 34px; }
   .hero h1 { font-size: clamp(27px, 8.4vw, 36px); }
   .hero .lead { font-size: 16px; }
-  .hero-points li { font-size: 12.5px; padding: 5px 10px; }
+  .hero-points { gap: 5px 14px; margin-top: 18px; }
+  .hero-points li { font-size: 12.5px; padding: 0 0 0 12px; }
   .hero-panel { padding: 20px 18px 16px; border-radius: 18px; }
   .hero-panel .hp-value { font-size: 19px; }
 
@@ -1546,7 +1610,7 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   .kpi strong { font-size: 19px; }
   .viz { padding: 16px 14px 12px; border-radius: 16px; }
   .viz-hint { display: inline; }
-  .cp-pick-cards { padding: 26px 14px 14px; border-radius: 18px; }
+  .cp-pick-cards { padding: 20px 14px 14px; border-radius: 18px; }
   .cp-pick-grid { grid-template-columns: 1fr; }
 
   /* tables become stacked cards */
