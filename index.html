@@ -31,7 +31,7 @@
   <meta name="theme-color" content="#075a42">
   <meta name="naver-site-verification" content="2b5423d7ad11c8f29ada3a9c3279a704386b3352" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261231b">
+  <link rel="stylesheet" href="styles.css?v=20261231c">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,6 +75,28 @@
   </nav>
 </header>
 
+<section class="site-search" aria-label="사이트 검색" data-site-search data-search-root="">
+  <div class="container site-search-inner">
+    <form class="site-search-form" role="search" data-search-form>
+      <label class="sr-only" for="site-search-input">사이트 검색</label>
+      <span class="site-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+      <input class="site-search-input" id="site-search-input" type="search" name="q" placeholder="영양소·증상·채널 검색 (예: 오메가3, 엽산)" autocomplete="off" enterkeyhint="search" aria-controls="site-search-panel" aria-expanded="false" data-search-input>
+      <button class="site-search-clear" type="button" aria-label="검색어 지우기" data-search-clear hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="site-search-submit" type="submit" data-search-submit>검색</button>
+    </form>
+    <div class="site-search-panel" id="site-search-panel" data-search-panel data-search-state="closed" hidden>
+      <div class="ss-block ss-block-results" data-ss-results-block hidden>
+        <p class="ss-heading" role="status" aria-live="polite" data-ss-status></p>
+        <ul class="ss-results" aria-label="검색 결과" data-ss-results></ul>
+      </div>
+      <div class="ss-block ss-block-suggest" data-ss-suggest-block>
+        <p class="ss-heading" data-ss-suggest-title>추천 검색어</p>
+        <div class="ss-chips" role="group" aria-label="추천 검색어" data-ss-suggest></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <main id="content">
   <section class="hero">
     <div class="container hero-inner">
@@ -88,6 +110,16 @@
           <li>원료·형태 고르는 법</li>
           <li>생애주기 건강 관리</li>
         </ul>
+        <div class="hero-quick" aria-label="하위 노트 바로가기">
+          <span class="hero-quick-label">하위 노트 바로가기</span>
+          <ul class="hero-quick-links">
+            <li><a href="men/">남성</a></li>
+            <li><a href="women/">여성</a></li>
+            <li><a href="child/">어린이</a></li>
+            <li><a href="senior/">중장년</a></li>
+            <li><a href="pregnancy/">임신준비·임산부</a></li>
+          </ul>
+        </div>
       </div>
       <aside class="hero-panel" aria-label="성인 기본 영양 기준 핵심 숫자">
         <span class="hp-kicker">KEY NUMBERS · 성인 기본 기준</span>
@@ -441,5 +473,6 @@
 <script src="assets/cp-widget.js?v=20261227c" defer></script>
 <button type="button" class="back-to-top" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></button>
 <script src="assets/back-to-top.js?v=20261227a" defer></script>
+<script src="search.js?v=20261231c" defer></script>
 </body>
 </html>
