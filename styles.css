@@ -437,6 +437,15 @@ h1, h2, h3, h4 {
   letter-spacing: .03em;
   color: var(--accent-ink);
 }
+/* 카드 전체가 하위 노트로 이동하는 링크일 때 */
+a.channel-card { text-decoration: none; }
+a.channel-card:hover strong { color: var(--brand-700); }
+.cc-go {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  color: var(--brand-700);
+}
 
 .channel-actions {
   display: flex;
@@ -1535,6 +1544,17 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   .why-card p, .check-card p { font-size: 14.5px; }
 }
 
+/* ---------- Sub note (하위 노트) ---------- */
+.note-about { max-width: 860px; }
+.note-about p {
+  margin: 0 0 14px;
+  font-size: 16.5px;
+  line-height: 1.84;
+  color: #2c443b;
+}
+.note-about p:last-child { margin-bottom: 0; }
+.note-about strong { color: #083a2b; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1040px) {
   .hero-inner { grid-template-columns: 1fr; gap: 28px; }
@@ -1587,6 +1607,7 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   .hero-points li { font-size: 12.5px; padding: 0 0 0 12px; }
   .hero-panel { padding: 20px 18px 16px; border-radius: 18px; }
   .hero-panel .hp-value { font-size: 19px; }
+  .note-about p { font-size: 16px; }
 
   .section { padding: 34px 0 4px; }
   .channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
