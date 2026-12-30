@@ -1568,7 +1568,7 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   .brand-text strong { font-size: 19px; }
   .brand-text small { display: none; }
   .utility-nav { margin-left: auto; }
-  .utility-nav a { font-size: 12px; padding: 9px 7px; }
+  .utility-nav a { font-size: 12px; padding: 12px 7px; }
 
   .channel-nav-inner { gap: 2px; }
   .channel-link {
