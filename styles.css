@@ -1982,3 +1982,99 @@ table.data tr.is-highlight td { background: #edf8f3 !important; font-weight: 700
   .hero-quick-links { gap: 7px; }
   .hero-quick-links a { padding: 8px 14px; font-size: 13.5px; }
 }
+
+/* ==========================================================================
+   허브(홈) 상단 히어로 — 대표 썸네일(og-hub)과 같은 진한 초록 그라데이션 (2026-12-31)
+   하위 노트(.hero 단독)는 기존 밝은 톤 유지, 허브에만 .hero-hub 적용
+   ========================================================================== */
+.hero-hub {
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  padding: 24px 0 34px;
+  background:
+    radial-gradient(720px 340px at 92% -18%, rgba(110, 231, 183, .20) 0%, rgba(110, 231, 183, 0) 70%),
+    linear-gradient(135deg, #053326 0%, #083c2d 52%, #0b4a36 100%);
+}
+.hero-hub::before,
+.hero-hub::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-hub::before {
+  right: -150px; top: -250px;
+  width: 520px; height: 520px;
+  border: 28px solid rgba(255, 255, 255, .07);
+}
+.hero-hub::after {
+  right: -40px; top: -140px;
+  width: 280px; height: 280px;
+  border: 24px solid rgba(255, 255, 255, .05);
+}
+.hero-hub .hero-inner { gap: 36px; align-items: center; }
+.hero-hub .eyebrow { color: #a7ecd2; }
+.hero-hub .eyebrow::before { background: #6ee7b7; }
+.hero-hub h1 {
+  color: #fff;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.22;
+  margin: 10px 0 12px;
+}
+.hero-hub h1 em { color: #d9f99d; }
+.hero-hub .lead {
+  max-width: 660px;
+  font-size: 16px;
+  line-height: 1.68;
+  color: #d3eee3;
+}
+.hero-hub .hero-points { margin-top: 14px; gap: 5px 18px; }
+.hero-hub .hero-points li { font-size: 13px; color: #c4e9da; }
+.hero-hub .hero-points li::before { background: #6ee7b7; }
+.hero-hub .hero-quick { margin-top: 14px; }
+.hero-hub .hero-quick-label { margin-bottom: 7px; color: #a7ecd2; }
+.hero-hub .hero-quick-links a {
+  border-color: transparent;
+  background: #fff;
+  color: #06402f;
+  font-weight: 800;
+  box-shadow: 0 8px 18px -10px rgba(0, 20, 14, .55);
+}
+.hero-hub .hero-quick-links a:hover,
+.hero-hub .hero-quick-links a:focus-visible {
+  background: #d9f99d;
+  border-color: #d9f99d;
+  color: #053326;
+  transform: translateY(-1px);
+}
+.hero-hub .hero-panel {
+  background: rgba(4, 43, 31, .62);
+  border: 1px solid rgba(159, 224, 199, .45);
+  box-shadow: 0 18px 44px -16px rgba(0, 18, 12, .55);
+  padding: 22px 22px 18px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.hero-hub .hero-panel h2 { font-size: 20px; margin: 4px 0 6px; }
+.hero-hub .hero-panel li { padding: 9px 0; border-top-color: rgba(255, 255, 255, .16); }
+.hero-hub .hero-panel .hp-label { color: #cdeee1; }
+.hero-hub .hero-panel .hp-label small { color: #9fd3c0; }
+.hero-hub .hero-panel .hp-note {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top-color: rgba(255, 255, 255, .16);
+  color: #a3d5c3;
+}
+
+@media (max-width: 640px) {
+  .hero-hub { padding: 26px 0 30px; }
+  .hero-hub .hero-inner { gap: 24px; }
+  .hero-hub h1 { font-size: clamp(26px, 7.8vw, 34px); margin: 8px 0 10px; }
+  .hero-hub .lead { font-size: 15.5px; line-height: 1.66; }
+  .hero-hub .hero-points { margin-top: 12px; gap: 4px 12px; }
+  .hero-hub .hero-points li { font-size: 12px; }
+  .hero-hub .hero-quick { margin-top: 12px; }
+  .hero-hub .hero-quick-links { gap: 6px; }
+  .hero-hub .hero-quick-links a { padding: 8px 13px; font-size: 13px; }
+  .hero-hub .hero-panel { padding: 18px 16px 14px; border-radius: 18px; }
+  .hero-hub .hero-panel .hp-value { font-size: 19px; }
+}
